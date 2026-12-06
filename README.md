@@ -2,6 +2,8 @@
 
 Website giới thiệu bản thân, kinh nghiệm giảng dạy và các dự án học tập tương tác.
 
+**Xem trực tiếp:** [vuongtranvt1331-design.github.io/TBV_Resume](https://vuongtranvt1331-design.github.io/TBV_Resume/)
+
 ## Chạy trên máy
 
 Trang là website tĩnh; từ thư mục gốc của repository, chạy:
