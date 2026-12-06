@@ -1,0 +1,18 @@
+{
+  "name": "SpaceSuite",
+  "lexicalVersion": "44.67.0",
+  "date": "2026-12-01",
+  "root": "LexicalSpace-project",
+  "modules": [
+    "lexical",
+    "grammar",
+    "arcade",
+    "quick-drawn",
+    "sky-dominators",
+    "space-dominators",
+    "poker",
+    "vocabulary-test",
+    "quick-ears"
+  ],
+  "cacheVersion": "1d708b5d1c5d55"
+}

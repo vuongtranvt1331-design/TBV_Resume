@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091425"><title>Space Dominators</title><link rel="stylesheet" href="./station.css?v=44.67.0-99ad5715e4"><link rel="stylesheet" href="./coop-lobby.css"><link rel="stylesheet" href="./studio-intro.css?v=44.67.0-8748a44ad6"><link rel="stylesheet" href="../arcade/css/space-chase.css"><script defer src="../../suite/js/game-menu-audio.js?v=44.67.0-a1553843c3"></script><link rel="stylesheet" href="../../suite/css/game-icons.css?v=44.67.0-18940026b2">
+</head>
+<body>
+<div class="studio-arrival" hidden>
+  <div class="studio-credits">
+    <span class="studio-and">AND</span>
+  </div>
+  <span class="studio-present">Present</span>
+</div>
+<script>
+const studioEntry = /^#studio-intro(?:=(\d+))?$/.exec(location.hash);
+if (studioEntry) {
+  document.documentElement.classList.add('studio-hold-controls');
+  history.replaceState(history.state, '', location.pathname + location.search);
+  const arrival = document.querySelector('.studio-arrival');
+  const studio = new Image();
+  studio.className = 'studio-mark';
+  studio.alt = '152 Studio';
+  studio.src = '../arcade/assets/logo/152-studio.webp';
+  const arcade = new Image();
+  arcade.className = 'studio-arcade-mark';
+  arcade.alt = 'ArcadeSpace';
+  arcade.src = '../arcade/assets/arcade_space_logo.webp';
+  const credits = arrival.querySelector('.studio-credits');
+  credits.prepend(studio);
+  credits.append(arcade);
+  arrival.hidden = false;
+  document.addEventListener('DOMContentLoaded', async () => {
+    const station = document.getElementById('station');
+    const masthead = station.querySelector('.masthead-logo');
+    station.inert = true;
+    await Promise.allSettled([studio.decode(), arcade.decode(), masthead.decode(),
+      document.fonts.load('24px StudioPixel')]);
+    const present = arrival.querySelector('.studio-present');
+    const introStyle = getComputedStyle(arrival);
+    const fadeMs = parseFloat(introStyle.getPropertyValue('--intro-fade'));
+    const holdMs = parseFloat(introStyle.getPropertyValue('--intro-beat'));
+    present.addEventListener('animationend', async event => {
+      if (event.animationName === 'studio-out') {
+        // Keep the real masthead in its flex slot, above the same white overlay.
+        station.prepend(arrival);
+        station.classList.add('studio-logo-credit');
+        arrival.classList.add('studio-finish');
+        const timing = {duration: fadeMs, easing: 'ease-in-out'};
+        const menuOpacity = getComputedStyle(masthead).opacity;
+        const reveal = masthead.animate([{opacity: 0}, {opacity: 1}], {...timing, fill: 'forwards'});
+        await reveal.finished;
+        const exitTiming = {...timing, delay: holdMs, fill: 'both'};
+        const settle = masthead.animate([{opacity: 1}, {opacity: menuOpacity}], exitTiming);
+        const uncover = arrival.animate([{opacity: 1}, {opacity: 0}], exitTiming);
+        uncover.startTime = settle.startTime = document.timeline.currentTime;
+        await Promise.all([settle.finished, uncover.finished]);
+        reveal.cancel();
+        settle.cancel();
+        arrival.remove();
+        station.classList.remove('studio-logo-credit');
+        document.documentElement.classList.remove('studio-hold-controls');
+        const controls = station.querySelectorAll('.station-dock, .craft-selector button, .boss-lab-btn');
+        await Promise.allSettled(Array.from(controls, control => control.animate(
+          [{opacity: 0}, {opacity: 1}],
+          timing
+        ).finished));
+        station.inert = false;
+      }
+    });
+    arrival.classList.add('studio-running');
+    document.querySelector('[data-chase-laser]').volume = SpaceEffects.gain();
+    setTimeout(() => {
+      if (arrival.isConnected && !document.hidden) window.SpaceChase.play(arrival);
+    }, fadeMs);
+  }, {once:true});
+}
+</script>
+<canvas id="stationSpace" width="1280" height="720" aria-hidden="true"></canvas>
+<main id="station" aria-label="Space Dominators launch bay">
+  <button type="button" hidden id="openRadioLog" class="boss-lab-btn" aria-controls="radioLog">Radio Log</button>
+  <button type="button" id="showFlightRanks" aria-controls="flightRanks" aria-expanded="false">Flight ranks</button>
+  <aside id="flightRanks" aria-label="Flight rankings">
+    <header><h2>Flight ranks</h2><button type="button" data-rank-mode aria-label="Switch flight rankings"><span class="active">Solo</span><span>Team</span></button></header>
+    <p data-rank-pilot></p><ol aria-label="Best mission per pilot"></ol><small role="status"></small>
+  </aside>
+  <section id="radioLog" aria-labelledby="radioLogTitle" hidden>
+    <header class="radio-log-header">
+      <h1 id="radioLogTitle" tabindex="-1">Radio Log</h1>
+      <button type="button" id="radioLogExpand">Expand all</button>
+      <button type="button" id="radioLogBack" class="dock-danger">Back</button>
+    </header>
+    <div id="radioTransmissions"></div>
+  </section>
+  <a id="bossLabLink" hidden class="boss-lab-btn" data-carry-deck href="./boss-practice.html">Boss Lab</a>
+  <img class="masthead-logo" src="../arcade/assets/logo/space_dominator_super_update.webp" alt="Space Dominators">
+  <div class="craft-selector" aria-label="Choose your spacecraft">
+    <button type="button" id="previousShip" data-common-game-icon="previous" aria-label="Previous spacecraft"></button>
+    <div class="hangar-pilot">
+      <span id="localPilotName" class="hangar-pilot-name"></span>
+      <canvas id="hero" width="256" height="256" aria-label="Selected spacecraft"></canvas>
+    </div>
+    <button type="button" id="nextShip" data-common-game-icon="next" aria-label="Next spacecraft"></button>
+    <div id="wingmatePreview" class="hangar-pilot is-waiting" hidden>
+      <span id="wingmateName" class="hangar-pilot-name">Waiting for wingmate</span>
+      <canvas id="wingmateHero" width="256" height="256" aria-label="Wingmate spacecraft"></canvas>
+    </div>
+  </div>
+  <div class="craft-name" aria-live="polite"><h1 id="shipName"></h1><span id="hull"></span> · <span id="ability"></span></div>
+  <nav class="station-dock" aria-label="Mission controls">
+    <button id="continueCampaign" class="campaign-resume-btn" hidden>Continue campaign</button>
+    <aside id="lastFlight" class="last-flight" aria-live="polite">
+      <strong>Mission 00 · Awaiting launch</strong>
+      <span>Score — · Rows — · Correct — · Wrong — · Credits —</span>
+    </aside>
+    <div class="dock-grid" id="dockMain">
+      <button class="primary dock-btn" id="launch" disabled>Launch</button>
+      <button class="dock-btn" id="openCoop" disabled>Co-op</button>
+      <button class="dock-btn" id="toggleSettings" aria-expanded="false" aria-controls="dockSettings">Settings</button>
+      <a class="dock-btn dock-danger" data-suite-return href="../arcade/">Arcade Space</a>
+    </div>
+    <div class="dock-grid" id="dockSettings" hidden aria-label="Settings">
+      <div class="setting-vol-row">
+        <button id="volLabel" class="volume-icon" type="button" aria-label="Mute effects" aria-pressed="false">🔊</button>
+        <input id="volSlider" aria-label="Effects volume" type="range" min="0" max="100" value="50">
+      </div>
+      <button id="dialogueBtn" type="button" class="dock-btn dialogue-toggle" aria-label="Dialogue" aria-pressed="true">Dialogue · On</button>
+      <button id="controlsBtn" class="dock-btn">Control <span data-control-mode-icon aria-hidden="true">&#x1F5B1;&#xFE0F; &#x2328;&#xFE0F;</span></button>
+      <button id="closeSettings" class="dock-btn dock-danger">Back</button>
+    </div>
+    <div class="dock-grid" id="dockCore" hidden aria-label="Co-op">
+      <p id="coopLabLabel" class="coop-lab-label" aria-live="polite" hidden></p>
+      <div class="grid-cell" id="coreCellTopLeft">
+        <input id="roomCodeInput" type="text" inputmode="numeric" maxlength="4" minlength="4" pattern="[0-9]{4}" placeholder="0000" class="dock-input" aria-label="Four-digit room code">
+        <div id="coopRoomBadge" class="dock-badge" hidden>Room <strong id="coopCode">0000</strong></div>
+      </div>
+      <div class="grid-cell" id="coreCellTopRight">
+        <button id="joinRoomBtn" class="dock-btn">Join Room</button>
+        <button id="readyRoom" class="dock-btn primary" hidden>Ready</button>
+      </div>
+      <div class="grid-cell" id="coreCellBottomLeft">
+        <button id="createRoom" class="dock-btn">Create Room</button>
+        <button id="resumeSavedRoom" class="dock-btn" hidden>Reconnect</button>
+        <div id="coopPartnerStatus" class="dock-badge dock-status" hidden>Waiting for wingmate</div>
+      </div>
+      <button id="leaveRoom" class="dock-btn dock-danger">Back</button>
+    </div>
+  </nav>
+</main>
+<section id="mission" hidden>
+  <canvas id="flight" width="1280" height="720" tabindex="0" aria-label="Space Dominators flight arena"></canvas>
+  <button id="pause" aria-label="Pause mission" title="Pause (Esc)" aria-expanded="false" aria-controls="pauseBar">Ⅱ</button>
+  <div id="pauseBar" class="pause-bar" hidden role="region" aria-label="Mission paused">
+    <div class="dock-grid" id="pauseMain">
+      <h2 class="pause-title pause-title-above">PAUSED</h2>
+      <button id="resumeBtn" class="dock-btn">Resume</button>
+      <button id="pauseSound" class="dock-btn">Settings</button>
+      <button id="endFlightBtn" class="dock-btn dock-danger grid-top-full">Stop Mission</button>
+    </div>
+    <div class="dock-grid" id="pauseConfirm" hidden>
+      <div class="grid-top-full confirm-header-cell">
+        <span class="confirm-prompt">Return to the hangar?</span>
+      </div>
+      <button id="cancelEnd" class="primary dock-btn">Keep Playing</button>
+      <button id="confirmEnd" class="dock-btn dock-danger">Stop Mission</button>
+    </div>
+    <div class="dock-grid" id="pauseVolume" hidden>
+      <div class="setting-vol-row">
+        <button id="pauseVolLabel" class="volume-icon" type="button" aria-label="Mute effects" aria-pressed="false">🔊</button>
+        <input id="pauseVolSlider" aria-label="Effects volume" type="range" min="0" max="100" value="50">
+      </div>
+      <button id="pauseDialogueBtn" type="button" class="dock-btn dialogue-toggle" aria-label="Dialogue" aria-pressed="true">Dialogue · On</button>
+      <button id="pauseControlsBtn" class="dock-btn">Control <span data-control-mode-icon aria-hidden="true">&#x1F5B1;&#xFE0F; &#x2328;&#xFE0F;</span></button>
+      <button id="pauseVolDone" class="dock-btn dock-danger">Back</button>
+    </div>
+  </div>
+<section id="panel" class="pause-bar" aria-labelledby="panelTitle" hidden><div class="dock-grid"><div class="debrief-summary"><h2 id="panelTitle"></h2><div id="panelContent"></div></div><div id="panelActions"></div></div></section>
+</section>
+<audio data-chase-laser preload="none" src="../arcade/assets/audio/space-chase-laser.mp3" hidden></audio>
+<script src="../../suite/js/effects-volume.js?v=44.67.0-ddd24e7a19"></script><script src="../arcade/js/space-chase.js?v=44.67.0-e2a0040042"></script>
+<script src="./art.js?v=44.67.0-bd3c7c6266"></script><script src="../../suite/js/core.js?v=44.67.0-a5b98868bd"></script><script src="../arcade/assets/lexical-vocabulary.js"></script><script src="./words.js"></script><script src="./sfx-config.js?v=44.67.0-f326aea785"></script><script src="./sound.js?v=44.67.0-3b813a82d5"></script><script src="./background.js?v=44.67.0-20e487b9ed"></script><script src="./inspecting-dock.js?v=44.67.0-989c475cfd"></script><script src="./capital-art.js?v=44.67.0-862201041d"></script><script src="./campaign-entry.js?v=44.67.0-0215c8b731"></script><script src="./vendor/peerjs.min.js"></script><script src="../../suite/js/peer-transport.js?v=44.67.0-8acfb938a6"></script><script src="./coop-room.js?v=44.67.0-4c13cb4df8"></script><script src="./campaign-sprites.js"></script><script src="./boss-fx.js"></script><script src="./dreadnought-config.js?v=44.67.0-a7d7b25b7e"></script><script src="./dreadnought-ending.js?v=44.67.0-684a050362"></script><script src="./dreadnought-formations.js?v=44.67.0-71526580d5"></script><script src="./dreadnought.js?v=44.67.0-4b4e38f7d6"></script><script src="./boss-encounters.js?v=44.67.0-0c7304f362"></script><script src="./miner-art.js"></script><script src="./asteroid-belt.js?v=44.67.0-b55d626094"></script><script src="./boss-campaign.js?v=44.67.0-7e49b568e3"></script><script src="./fleet-arrival.js?v=44.67.0-e82172afe9"></script><script src="./boss-six-preview.js?v=44.67.0-508d8eddc4"></script><script src="./dock-nine-story.js?v=44.67.0-afb4d8a77b"></script><script src="./fleet-study.js?v=44.67.0-957a288843"></script><script src="./game.js?v=44.67.0-f385f9fedd"></script><script src="./coop-lobby.js?v=44.67.0-1a1aa2ae2d"></script><script src="./station.js?v=44.67.0-49c0da1c4f"></script>
+<script type="module" src="./flight-ranks.js?v=44.67.0-44dcaec805"></script>
+<script src="portfolio-guest.js"></script></body></html>

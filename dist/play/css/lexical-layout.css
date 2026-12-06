@@ -1,0 +1,100 @@
+/* ==========================================================================
+   LexicalSpace - Desktop Two-Column Layout & Persistent Sidebar
+   ========================================================================== */
+
+/* Prevent horizontal viewport overflow across root containers */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* ==========================================================================
+   Language Settings: Accessible Two Stacked Rows
+   ========================================================================== */
+
+.language-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  width: 100%;
+}
+
+.language-flags .flag-tile {
+  background: url("../assets/icons/language-flags.png") no-repeat left center / 300% 100%;
+}
+.flag-tile[data-flag="vi"] { background-position-x: 50%; }
+.flag-tile[data-flag="fr"] { background-position-x: 100%; }
+.language-flags .flag-tile[data-flag="zh"] {
+  background: #de2910 url("../assets/icons/language-flag-zh.png") no-repeat left center / contain;
+}
+.language-flags input:checked + .flag-tile {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+/* ==========================================================================
+   Desktop Two-Column Layout (Persistent Sidebar)
+   ========================================================================== */
+
+@media (min-width: 1024px) {
+  /* Establish main layout context to accommodate persistent desktop sidebar */
+  body {
+    padding-left: 18rem; /* 72 = 18rem matches w-72 drawer */
+    box-sizing: border-box;
+  }
+
+  /* Keep topbar aligned with content area outside the fixed sidebar */
+  .app-topbar {
+    width: 100%;
+    max-width: 100vw;
+    box-sizing: border-box;
+  }
+
+  /* Hide the toggle button since navigation is persistent on desktop */
+  #btn-open-drawer {
+    display: none !important;
+  }
+
+  /* Deactivate modal backdrop on desktop */
+  #drawer-backdrop {
+    display: none !important;
+    pointer-events: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+
+  /* Make navigation drawer persistent, visible, and stationary */
+  #drawer,
+  #side-drawer {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 18rem !important;
+    max-width: 18rem !important;
+    height: 100vh !important;
+    transform: none !important;
+    transition: none !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    z-index: 35 !important;
+    overflow-y: auto !important;
+  }
+
+  /* Hide the close button in persistent desktop sidebar */
+  #btn-close-drawer {
+    display: none !important;
+  }
+
+  /* Center main content container comfortably without horizontal overflow */
+  body > main {
+    max-width: 48rem;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+}
+
+body { margin: 0; }
+body > main, .app-topbar { box-sizing: border-box; }

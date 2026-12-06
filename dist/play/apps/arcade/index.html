@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-suite-module="arcade" data-arcade-theme="pocket">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F5EEDC">
+  <title>ArcadeSpace — Game Library</title>
+  <script src="../../suite/js/effects-volume.js?v=44.67.0-ddd24e7a19"></script>
+    <script src="../../suite/js/core.js?v=44.67.0-a5b98868bd"></script>
+  <script src="./js/appearance.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../suite/css/components.css?v=44.67.0-69a13ed7c3">
+  <link rel="stylesheet" href="./css/arcade-1.css?v=44.67.0-39bca30823">
+  <noscript><link rel="stylesheet" href="../../suite/css/no-script.css?v=44.67.0-2a571df59e"></noscript>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+  <script src="./assets/lexical-vocabulary.js"></script>
+  <script defer src="../../js/core/offline.js?v=44.67.0-39c886b7ac"></script>
+  <link rel="stylesheet" href="../../suite/css/game-logo-loader.css?v=44.67.0-f0a2c333e0">
+  <link rel="stylesheet" href="../../suite/css/loader.css?v=44.67.0-1112a32a51">
+  <script defer src="../../js/features/loading.js?v=44.67.0-0ab2d880db"></script>
+<link rel="stylesheet" href="../../suite/css/game-icons.css?v=44.67.0-18940026b2"><link rel="stylesheet" href="./css/action-frames.css?v=44.67.0-a19e666164"><link rel="preload" as="font" type="font/ttf" href="../space-dominators/assets/fonts/PressStart2P-Regular.ttf" crossorigin><link rel="preload" as="image" href="./assets/logo/152-studio.webp" fetchpriority="low"><link rel="stylesheet" href="./css/space-chase.css"></head>
+<body>
+  <audio data-chase-laser preload="auto" src="./assets/audio/space-chase-laser.mp3" hidden></audio>
+  <audio data-unavailable-sound preload="auto" src="./assets/audio/game-unavailable.mp3" hidden></audio>
+  <audio data-switch-sound preload="auto" src="./assets/audio/game-switch.mp3" hidden></audio>
+  <audio data-launch-sound preload="auto" src="./assets/audio/game-open.mp3" hidden></audio>
+  <section id="space-loader" class="startup-loader" data-loader-name="ArcadeSpace" role="status" aria-label="Opening ArcadeSpace"><div class="startup-panel"><div class="startup-mark" aria-hidden="true">&gt;/_</div><p class="startup-type" aria-hidden="true"><span data-loader-text></span><span class="startup-caret">_</span></p><p>Opening your library…</p></div></section>
+  <div class="hub-shell">
+    <header class="hub-header" aria-label="ArcadeSpace profile">
+      <div class="profile-lockup"><div id="playerAvatar" class="profile-avatar" aria-hidden="true">G</div><div id="playerName" class="profile-name">Guest Cowboy</div></div>
+      <div id="headerLogoCard" class="hub-brand"><h1><img src="./assets/arcade_space_logo.webp" width="1944" height="809" alt="ARCADE SPACE"></h1></div>
+      <div class="word-ready"><span class="pixel-icon icon-words" aria-hidden="true"></span><span><strong id="playerWordCount">--</strong><small>words ready</small></span></div>
+    </header>
+    <section class="vocabulary-bar" aria-label="Vocabulary selection">
+      <div class="control-field"><label for="arcadeVocabModeSelect">Vocabulary</label><span id="vocabModeBadge" hidden>FULL VOCABULARY</span><div class="select-wrap"><select id="arcadeVocabModeSelect"><option value="full">Full vocabulary</option><option value="topic">By topic</option></select><span class="pixel-icon icon-chevron" aria-hidden="true"></span></div></div>
+      <div id="arcadeTopicWrapper" class="control-field"><label id="topicLabelText" for="arcadeTopicSelect">Topic</label><span id="topicWordCountBadge" hidden>ALL TOPICS</span><div class="select-wrap"><select id="arcadeTopicSelect"><option value="">All topics</option></select><span class="pixel-icon icon-chevron" aria-hidden="true"></span></div></div>
+      <p id="modeWarningMsg" class="mode-warning" role="alert" style="display:none">Please select a topic before playing.</p>
+    </section>
+    <main class="game-library" aria-label="Game library">
+      <p class="library-count" data-library-count></p>
+      <div class="game-carousel" data-game-carousel aria-label="Choose a game with the left and right arrow keys">
+        <article class="game-tile is-selected" data-game-tile data-game-name="Grammar Space" data-game-description="Practice grammar in an interactive notebook." data-game-index="0"><a id="btnPlayGrammar" data-loader-game="grammar" class="game-cover mobile-btn-play" href="../grammar/" aria-label="Play Grammar Space" data-game-launch><img src="./assets/logo/grammar_space.webp?v=8d54eed4ab" width="1254" height="1254" alt="" aria-hidden="true" draggable="false"></a><p class="game-caption"><strong>Grammar Space</strong><span>Practice grammar in an interactive notebook.</span></p></article>
+        <article class="game-tile" data-game-tile data-game-name="Dictation Practice" data-game-description="Listen to a sentence and type what you hear." data-game-index="1"><a class="game-cover mobile-btn-play" href="../quick-ears/" aria-label="Play Dictation Practice" data-game-launch data-loader-game="quick-ears"><img src="./assets/logo/dictation_practice.webp" alt="" aria-hidden="true" draggable="false"></a><p class="game-caption"><strong>Dictation Practice</strong><span>Listen to a sentence and type what you hear.</span></p></article>
+        <article class="game-tile" data-game-tile data-game-name="Word Battles" data-game-description="Challenge a friend to a word duel or chess." data-game-index="2"><a id="btnPlayQuickDrawn" data-loader-game="word-battles" class="game-cover mobile-btn-play" href="../quick-drawn/" aria-label="Play Word Battles" data-game-launch><img src="./assets/logo/word_battles_logo.webp" width="1254" height="1254" alt="" aria-hidden="true" draggable="false"></a><p class="game-caption"><strong>Word Battles</strong><span>Challenge a friend to a word duel or chess.</span></p></article>
+        <article class="game-tile" data-game-tile data-game-name="Sky Dominators" data-game-description="Pilot a fighter jet in vocabulary dogfights." data-game-index="3"><a id="btnPlayAirStrike" data-loader-game="sky" class="game-cover mobile-btn-play" href="../sky-dominators/" aria-label="Play Sky Dominators — Legacy" data-game-launch><img src="./assets/logo/sky_dominators_logo.webp" width="1254" height="1254" alt="" aria-hidden="true" draggable="false"></a><p class="game-caption"><strong>Sky Dominators</strong><span>Pilot a fighter jet in vocabulary dogfights.</span></p></article>
+        <article class="game-tile" data-game-tile data-game-name="Space Dominators" data-game-description="Beta test: Ready your PC and launch a co-op mission with your vocabulary." data-game-index="4"><a class="game-cover mobile-btn-play" id="btnPlaySpace" data-game-launch data-loader-game="space" href="../space-dominators/" aria-label="Play Space Dominators beta"><img src="./assets/logo/space_dominator_super_update.webp" width="1254" height="1254" alt="" aria-hidden="true" draggable="false"></a><p class="game-caption"><strong>Space Dominators</strong><span>Beta test: Ready your PC and launch a co-op mission with your vocabulary.</span></p></article>
+        <article class="game-tile" data-game-tile data-game-name="Wild West Poker" data-game-description="Match synonyms to win poker chips." data-game-index="5"><a id="btnPlayPoker" data-loader-game="poker" class="game-cover mobile-btn-play" href="../poker/" aria-label="Play Wild West Poker" data-game-launch><img src="./assets/logo/wild_west_poker_logo.webp" width="1254" height="1254" alt="" aria-hidden="true" draggable="false"></a><p class="game-caption"><strong>Wild West Poker</strong><span>Match synonyms to win poker chips.</span></p></article>
+        <article class="game-tile" data-game-tile data-game-name="Test" data-game-description="Test your vocabulary in a timed exam." data-game-index="6"><a id="btnPlayVocabTest" data-loader-game="vocab-test" class="game-cover mobile-btn-play" href="../vocabulary-test/" aria-label="Play Test" data-game-launch><img src="./assets/logo/vocabulary_test.webp?v=e405ad641b" width="1254" height="1254" alt="Test" aria-hidden="true" draggable="false"></a><p class="game-caption"><span>Test your vocabulary in a timed exam.</span></p></article>
+        <article class="game-tile is-coming-soon" tabindex="-1" aria-label="Barn Adventure, coming soon" data-game-tile data-game-name="Barn Adventure" data-game-description="A farming adventure in the making." data-game-index="7"><button id="btnInsertCartridge" class="game-cover" type="button" disabled aria-disabled="true" aria-label="Barn Adventure — coming soon"><img src="./assets/logo/coming_soon_farm.webp" width="1254" height="1254" alt="" aria-hidden="true" draggable="false"></button><p class="game-caption"><strong>Barn Adventure</strong><span>A farming adventure in the making.</span></p></article>
+      </div>
+      <p class="sr-only" data-selection-summary aria-live="polite" aria-atomic="true">Sky Dominators selected.</p>
+    </main>
+    <footer class="hub-footer"><nav class="system-dock" aria-label="System controls">
+      <button type="button" class="dock-item" data-game-previous aria-label="Previous game"><span class="pixel-icon icon-previous" aria-hidden="true"></span></button>
+      <a id="btnBackToLS" class="dock-item" href="../../" aria-label="Return to LexicalSpace"><span class="pixel-icon icon-home" aria-hidden="true"></span><span class="dock-label">Home</span></a>
+      <button class="dock-item dock-play" type="button" data-hub-play disabled aria-label="Play Sky Dominators"><span class="pixel-icon icon-play" aria-hidden="true"></span><span class="dock-label" data-play-label>Play</span></button>
+      <button class="dock-item" type="button" data-open-settings aria-haspopup="dialog" aria-label="Open settings"><span class="pixel-icon icon-settings" aria-hidden="true"></span><span class="dock-label">Settings</span></button>
+      <button type="button" class="dock-item" data-game-next aria-label="Next game"><span class="pixel-icon icon-next" aria-hidden="true"></span></button>
+    </nav><p class="keyboard-hint">Left / Right to select · Enter to play</p></footer>
+  </div>
+  <dialog class="settings-dialog" data-settings-dialog aria-label="ArcadeSpace settings">
+    <div class="settings-heading"><h2>Settings</h2><button type="button" class="round-button close-settings" data-close-settings aria-label="Close settings" data-action-face="quiet"><span class="pixel-icon icon-close" aria-hidden="true"></span><span>Close</span></button></div>
+    <fieldset class="theme-fieldset"><legend>Appearance</legend>
+      <div class="theme-options">
+        <label title="Pocket Day"><input type="radio" name="arcade-theme" value="pocket" aria-label="Pocket Day" checked><span class="palette-strip" data-palette="pocket" aria-hidden="true"></span></label>
+        <label title="Twicelight"><input type="radio" name="arcade-theme" value="twicelight" aria-label="Twicelight"><span class="palette-strip" data-palette="twicelight" aria-hidden="true"></span></label>
+        <label title="Neon Night"><input type="radio" name="arcade-theme" value="neon" aria-label="Neon Night"><span class="palette-strip" data-palette="neon" aria-hidden="true"></span></label>
+        <label title="Lexical Ivory"><input type="radio" name="arcade-theme" value="ivory" aria-label="Lexical Ivory"><span class="palette-strip" data-palette="ivory" aria-hidden="true"></span></label>
+      </div>
+    </fieldset>
+    <button id="btnSoundToggle" class="sound-setting" type="button" aria-pressed="true" aria-label="Turn sound effects off" data-action-face="main"><span id="soundIcon" class="pixel-icon icon-sound-on" aria-hidden="true"></span><span class="sound-setting-copy">Sound effects</span><span data-sound-state>On</span><span class="switch-track" aria-hidden="true"></span></button>
+    <label class="volume-setting"><span>Volume</span><span data-volume-value>50%</span>
+      <input type="range" data-hub-volume aria-label="Volume" min="0" max="100" step="1" value="50">
+    </label>
+    <button type="button" class="settings-done" data-close-settings data-action-face="main">Done</button>
+  </dialog>
+
+  <script src="./js/space-chase.js?v=44.67.0-e2a0040042"></script>
+  <script src="./js/arcade-2.js?v=44.67.0-c1348d09e7"></script>
+</body>
+</html>

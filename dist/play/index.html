@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en" data-suite-module="lexical" data-lexical-theme="ivory">
+<head>
+  <script src="suite/js/effects-volume.js?v=44.67.0-ddd24e7a19"></script>
+    <script src="./suite/js/core.js?v=44.67.0-a5b98868bd"></script>
+  <link rel="stylesheet" href="./suite/css/components.css?v=44.67.0-69a13ed7c3">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>LexicalSpace - Smart Vocabulary Notebook</title>
+
+  <meta name="theme-color" content="#F5F1E8" />
+  <script src="./js/features/appearance.js?v=44.67.0-600e490765"></script>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+
+
+  <!-- Tailwind CSS CDN -->
+  <script async src="https://cdn.tailwindcss.com"></script>
+  <!-- Phosphor Icons CDN -->
+  <script async src="https://unpkg.com/@phosphor-icons/web"></script>
+  <!-- Google Fonts: Plus Jakarta Sans, Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+
+  <script src="./js/features/loading-failsafe.js"></script>
+  <link rel="stylesheet" href="./css/main.css?v=44.67.0-ccd2961cf1">
+  <link rel="stylesheet" href="./css/animations.css?v=43.8.0-light1">
+  <link rel="stylesheet" href="./css/recall-ui.css?v=44.67.0-9379e95e06">
+  <link rel="stylesheet" href="./css/entry-ui.css?v=44.67.0-371e6fcf8e">
+  <link rel="stylesheet" href="./css/theme.css?v=44.67.0-0020c01c18">
+  <link rel="stylesheet" href="./css/lexical-layout.css?v=44.67.0-a42cafc98b">
+  <script defer src="./js/features/loading.js?v=44.67.0-0ab2d880db"></script>
+  <script defer src="./js/core/offline.js?v=44.67.0-39c886b7ac"></script>
+<link rel="stylesheet" href="./suite/css/loader.css?v=44.67.0-1112a32a51"></head>
+<body class="flex flex-col antialiased selection:theme-primary selection:theme-on-primary overflow-hidden">
+  <section id="space-loader" class="startup-loader" role="status" aria-label="Opening LexicalSpace">
+    <div class="startup-panel"><div class="startup-mark" aria-hidden="true">&gt;/_</div>
+      <p class="startup-type" aria-hidden="true"><span data-loader-text></span><span class="startup-caret">_</span></p>
+      <p>Opening your library…</p>
+    </div>
+  </section>
+
+<noscript><link rel="stylesheet" href="./css/no-script.css?v=43.8.0-light1"></noscript>
+
+  <!-- Regular Alert Toast Notification -->
+  <div id="toast" class="fixed top-3 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 px-4 py-2.5 rounded-2xl theme-shadow transition-all duration-300 opacity-0 pointer-events-none translate-y-[-20px] font-bold text-xs max-w-[92vw] text-center theme-surface theme-text border theme-line">
+    <i id="toast-icon" class="ph-bold text-lg flex-shrink-0"></i>
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <!-- Top bar -->
+  <header class="app-topbar flex-shrink-0 theme-surface backdrop-blur-md border-b theme-line theme-shadow z-30">
+    <div class="topbar-brand">
+      <button id="btn-open-drawer" type="button" aria-label="Menu" title="Menu" aria-controls="drawer" aria-expanded="false" aria-haspopup="dialog" class="drawer-control topbar-menu-button">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="13" height="14" rx="2"/><path d="M4 17V5a2 2 0 0 1 2-2h11"/></svg>
+      </button>
+      <div class="topbar-wordmark">
+        <div class="space-brand space-brand--ls" style="--space-brand-size:2rem" aria-hidden="true"><span class="space-brand__mark">&gt;/_</span></div>
+        <h1 class="font-black tracking-tight theme-text">Lexical<span class="theme-primary-text">Space</span></h1>
+      </div>
+    </div>
+
+    <div class="profile-menu-anchor">
+      <button id="btn-settings" type="button" class="topbar-settings-button" lang="vi" aria-label="Cài đặt" title="Cài đặt" aria-controls="modal-settings" aria-expanded="false" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 3h5l.5 2.2 1.8 1 2.2-.6 2.5 4.3-1.7 1.5v2l1.7 1.5-2.5 4.3-2.2-.6-1.8 1-.5 2.2h-5L9 19.6l-1.8-1-2.2.6-2.5-4.3 1.7-1.5v-2L2.5 9.9 5 5.6l2.2.6L9 5.2Z"/><circle cx="12" cy="12.3" r="3.1"/></svg>
+      </button>
+      <button id="user-display" type="button" class="profile-avatar-button" aria-label="Profile menu" aria-controls="profile-dropdown" aria-expanded="false">
+        <span id="header-user-avatar" aria-hidden="true">–</span>
+        <span id="connection-dot" class="profile-connection-dot" aria-hidden="true" hidden></span>
+      </button>
+      <div id="profile-dropdown" class="profile-dropdown" role="group" aria-label="Profile actions" hidden>
+        <p id="current-user-name" class="profile-menu-name">Signed out</p>
+        <button id="btn-switch-user" type="button" aria-haspopup="dialog" hidden>Switch Profile</button>
+        <button id="btn-logout" type="button" hidden>Sign Out</button>
+        <button id="btn-profile-sign-in" type="button" aria-haspopup="dialog">Sign In</button>
+      </div>
+    </div>
+  </header>
+
+
+
+  <!-- Navigation Drawer -->
+  <div id="drawer-backdrop" aria-hidden="true" class="fixed inset-0 z-40 theme-backdrop backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"></div>
+  <div id="drawer" role="dialog" aria-modal="true" aria-label="Navigation" inert class="fixed top-0 bottom-0 left-0 z-50 w-72 max-w-[85vw] theme-surface border-r theme-line theme-shadow transition-transform duration-300 ease-out -translate-x-full flex flex-col">
+    <nav id="drawer-navigation" class="drawer-nav p-2.5 space-y-1.5 flex-1 overflow-y-auto" aria-label="Main navigation">
+      <button type="button" data-target="view-review" aria-current="page" class="nav-item">
+        <i class="ph-bold ph-cards" aria-hidden="true"></i>
+        <span class="drawer-nav-label">Practice</span>
+        <span id="badge-review-count" class="drawer-count" title="Words remaining in the selected practice mode and topic" aria-hidden="true">0</span>
+      </button>
+
+      <button type="button" data-target="view-entry" class="nav-item">
+        <i class="ph-bold ph-plus-circle" aria-hidden="true"></i>
+        <span class="drawer-nav-label">Add New Words</span>
+      </button>
+
+      <button type="button" data-target="view-library" class="nav-item">
+        <i class="ph-bold ph-books" aria-hidden="true"></i>
+        <span class="drawer-nav-label">Library</span>
+        <span id="badge-library-count" class="drawer-count" aria-hidden="true">0</span>
+      </button>
+
+      <button type="button" data-target="view-in-class-check" class="nav-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3m-6 9 2 2 4-4"/></svg>
+        <span class="drawer-nav-label">In-Class Check</span>
+      </button>
+
+
+      <div class="drawer-app-links">
+        <a id="btn-drawer-arcadespace" class="nav-item" href="./apps/arcade/">
+          <i class="ph-bold ph-game-controller" aria-hidden="true"></i>
+          <span class="drawer-nav-label">ArcadeSpace</span>
+        </a>
+      </div>
+
+      <p id="sync-status" class="sync-status" role="status" aria-live="polite">Opening local library…</p>
+    </nav>
+
+    <footer class="drawer-footer">
+      <div class="drawer-build">
+        <p>LexicalSpace v44.67.0 <span class="drawer-build-ref">LexicalSpace-v44.67.0</span></p>
+        <p>Updated <time datetime="2026-12-01">Dec 1, 2026</time></p>
+      </div>
+      <button id="btn-close-drawer" type="button" aria-label="Close menu" class="drawer-control drawer-icon-button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </footer>
+  </div>
+
+  <!-- ================= MAIN CONTAINER ================= -->
+  <main class="flex-1 w-full max-w-md mx-auto px-3 py-1 flex flex-col justify-between overflow-hidden">
+
+    <!-- ================= VIEW 1: LEARNING & REVIEW TAB ================= -->
+    <section id="view-review" class="view-panel h-full flex flex-col justify-between pt-1 pb-1">
+      <fieldset id="recall-direction" class="recall-direction-switch" disabled>
+        <legend class="recall-direction-legend">Recall direction</legend>
+        <div class="recall-direction-segments">
+          <label>
+            <input id="recall-en-vi" name="recall-direction" type="radio" value="en-vi" checked>
+            <span>English → Vietnamese</span>
+          </label>
+          <label>
+            <input id="recall-vi-en" name="recall-direction" type="radio" value="vi-en">
+            <span>Vietnamese → English</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- 1. PRIMARY FOCUS: Compact Flashcard Stage at the Very Top -->
+      <div id="review-flashcard-stage" class="flex-1 flex items-stretch justify-center min-h-0 pb-1.5">
+        <div class="relative w-full h-full perspective-container flex items-center justify-center">
+          
+          <!-- Session Complete / No Eligible Review Words Screen -->
+          <div id="card-empty-state" class="hidden absolute inset-0 playing-card-frame rounded-2xl p-4 flex flex-col items-center justify-center text-center z-10">
+            <div class="w-10 h-10 rounded-xl theme-surface border theme-line theme-primary-text flex items-center justify-center text-lg mb-1.5">
+              <i id="empty-state-icon" class="ph-bold ph-sparkle"></i>
+            </div>
+            <h3 class="text-base font-black theme-text tracking-tight" id="empty-state-title">Session Complete</h3>
+            <p id="empty-state-subtitle" class="hidden text-[11px] font-semibold theme-text mt-1 max-w-xs leading-relaxed">
+              No studied words available for review yet. Study some vocabulary first.
+            </p>
+            
+            <div id="session-stats-box" class="w-full max-w-xs my-2.5 theme-surface border theme-line rounded-xl p-2.5 space-y-1 text-left font-bold text-xs">
+              <div class="flex items-center justify-between theme-success-text">
+                <span class="flex items-center gap-1"><i class="ph-bold ph-check text-sm"></i> Successfully recalled:</span>
+                <span id="stat-known-count" class="text-sm font-black">0</span>
+              </div>
+              <div class="flex items-center justify-between theme-danger-text border-t theme-line pt-1">
+                <span class="flex items-center gap-1"><i class="ph-bold ph-x text-sm"></i> Needs more practice:</span>
+                <span id="stat-unknown-count" class="text-sm font-black">0</span>
+              </div>
+            </div>
+
+            <div class="w-full max-w-xs space-y-1.5 mt-1">
+              <button id="btn-session-continue" type="button" hidden class="hidden min-h-[40px] w-full py-1.5 px-3 theme-primary hover:theme-primary active:scale-95 theme-on-primary font-extrabold text-xs rounded-xl transition-all flex items-center justify-center gap-1.5">
+                <i class="ph-bold ph-play text-sm" aria-hidden="true"></i>
+                <span id="session-continue-label">Study again</span>
+              </button>
+              <button id="btn-adjust-daily-limits" type="button" aria-haspopup="dialog" aria-controls="drawer" hidden class="hidden min-h-[40px] w-full py-1.5 px-3 theme-surface hover:theme-surface active:scale-95 theme-text font-extrabold text-xs rounded-xl border theme-line transition-all flex items-center justify-center gap-1.5">
+                <i class="ph-bold ph-sliders-horizontal text-sm" aria-hidden="true"></i>
+                <span>Manage daily limits</span>
+              </button>
+              <button id="btn-session-add-words" class="min-h-[40px] w-full py-1.5 px-3 theme-primary hover:theme-primary active:scale-95 theme-on-primary font-extrabold text-xs rounded-xl transition-all flex items-center justify-center gap-1.5">
+                <i class="ph-bold ph-plus-circle text-sm"></i>
+                <span>Add New Words</span>
+              </button>
+              <button id="btn-session-restart" class="min-h-[40px] w-full py-1.5 px-3 theme-surface hover:theme-surface active:scale-95 theme-text font-extrabold text-xs rounded-xl border theme-line transition-all flex items-center justify-center gap-1.5">
+                <i class="ph-bold ph-arrows-clockwise text-sm theme-text"></i>
+                <span>Check for more cards</span>
+              </button>
+            </div>
+          </div>
+
+          <article id="practice-card" class="retrieval-card vocabulary-surface" data-card-status="0" aria-label="Vocabulary recall card">
+            <div class="library-toolbar recall-card-tools" role="group" aria-label="Flashcard actions">
+              <button id="btn-fc-reveal" class="library-rail-button" data-action="flip" type="button" aria-label="Flip card (Space)" title="Flip card (Space)" aria-keyshortcuts="Space" aria-controls="fc-answer" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-4-4m6 12H6l4 4M4 8v5m16 3v-5"/></svg>
+              </button>
+              <button id="btn-fc-previous" class="library-rail-button" data-action="previous" type="button" aria-label="Previous card" title="Previous card" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+              </button>
+              <button id="btn-fc-fav" class="library-rail-button" data-action="favorite" type="button" aria-label="Favorite word" title="Favorite word" aria-pressed="false">
+                <svg id="fc-fav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+              </button>
+              <button id="btn-fc-sound" class="library-rail-button" data-action="audio" type="button" aria-label="Pronounce word (R)" title="Pronounce word (R)" aria-keyshortcuts="R">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m11 5-6 4H2v6h3l6 4V5Zm4 3a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+              </button>
+              <button id="btn-fc-example-audio" class="library-rail-button example-audio-button" data-action="example-audio" type="button" aria-label="Read example sentence" title="Read example sentence" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2.5 12c3-1.5 5.5-5 8-5 .6 0 1.1.5 1.5 1 .4-.5.9-1 1.5-1 2.5 0 5 3.5 8 5-2.8 2-5.5 5.5-9.5 5.5S5.3 14 2.5 12Z"/>
+                  <path d="M2.5 12c4-1 7 1 9.5 1s5.5-2 9.5-1"/>
+                </svg>
+              </button>
+              <button id="btn-fc-edit" class="library-rail-button" data-action="edit" type="button" aria-label="Edit word" title="Edit word">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4 5 5M4 20l5-1L21 7a2 2 0 0 0-5-5L4 14v6Z"/></svg>
+              </button>
+              <button id="btn-fc-delete" class="library-rail-button" data-action="delete" type="button" aria-label="Delete word" title="Delete word">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>
+              </button>
+            </div>
+            <div class="recall-card-content vocab-card-column">
+              <header class="recall-card-header vocab-card-header">
+                <p id="recall-feedback" class="recall-feedback" role="status" aria-live="polite" hidden></p>
+                <span id="card-num-front"></span>
+              </header>
+              <div class="recall-card-scroll vocab-card-scroll">
+                <div id="fc-prompt" class="vocab-card-body">
+                  <div class="vocab-card-field recall-study-heading">
+                    <h2 id="fc-prompt-title" class="vocab-card-title">
+                      <button id="fc-front-word-button" class="recall-lexical-heading" type="button" title="Flip card (Space)" aria-controls="fc-answer" aria-expanded="false">
+                        <span id="fc-front-word" class="recall-lexical-word"></span>
+                        <span id="fc-prompt-meta" class="recall-lexical-meta" hidden>
+                          <span id="fc-front-phonetic" class="vocab-card-ipa" hidden></span>
+                          <span id="fc-word-meta" class="vocab-card-pos" hidden></span>
+                        </span>
+                      </button>
+                    </h2>
+                  </div>
+                  <div id="fc-prompt-example" class="vocab-card-field">
+                    <h3>Example</h3><p id="fc-front-context" class="vocab-card-example"></p>
+                  </div>
+                  <div id="fc-prompt-phrases" class="vocab-card-field" hidden>
+                    <h3>Collocations</h3><p id="fc-prompt-collocations"></p>
+                  </div>
+                </div>
+                <div id="fc-answer" class="hidden vocab-card-body" aria-hidden="true" hidden>
+                  <h2 id="fc-back-meaning" class="vocab-card-title recall-study-heading" lang="vi"></h2>
+                  <div id="fc-answer-details" class="vocab-card-field" hidden>
+                    <h2 class="vocab-card-title recall-lexical-heading">
+                      <span id="fc-answer-target" class="recall-lexical-word"></span>
+                      <span id="fc-answer-meta" class="recall-lexical-meta" hidden>
+                        <span id="fc-back-phonetic" class="vocab-card-ipa" hidden></span>
+                        <span id="fc-answer-pos" class="vocab-card-pos" hidden></span>
+                      </span>
+                    </h2>
+                  </div>
+                  <div id="fc-back-example" class="vocab-card-field" hidden>
+                    <h3>Example</h3><p id="fc-answer-context" class="vocab-card-example"></p>
+                  </div>
+                  <div class="vocab-card-field"><h3>Collocations</h3><p id="fc-collocations"></p></div>
+                  <div class="vocab-card-field"><h3>Synonyms</h3><p id="fc-back-synonyms-list"></p></div>
+                  <div id="fc-usage-field" class="vocab-card-field"><h3>Usage notes</h3><p id="fc-usage-notes" class="vocab-card-notes"></p></div>
+                </div>
+              </div>
+              <a id="fc-answer-source" class="example-source hidden" target="_blank" rel="noopener noreferrer" hidden>Example from Tatoeba</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div id="retrieval-controls" class="retrieval-controls">
+        <div class="recall-action-bar" role="group" aria-label="Recall actions">
+          <form id="reverse-recall-form" class="reverse-recall-form" hidden autocomplete="off">
+            <label for="recall-answer-input" class="visually-hidden">English word or phrase</label>
+            <input id="recall-answer-input" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Type the English word…" maxlength="200">
+            <button type="submit" aria-label="Check English answer" title="Check answer (Enter)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></button>
+          </form>
+          <button type="button" class="grade-button grade-0" data-recall-grade="0" aria-keyshortcuts="1" disabled>Again <kbd>1</kbd></button>
+          <button type="button" class="grade-button grade-1" data-recall-grade="1" aria-keyshortcuts="2" disabled>Hard <kbd>2</kbd></button>
+          <button type="button" class="grade-button grade-2" data-recall-grade="2" aria-keyshortcuts="3" disabled>Good <kbd>3</kbd></button>
+          <button type="button" class="grade-button grade-3" data-recall-grade="3" aria-keyshortcuts="4" disabled>Easy <kbd>4</kbd></button>
+          <button id="btn-fc-next" class="grade-button practice-next-button" type="button" hidden>Next card</button>
+        </div>
+      </div>
+      <!-- Favorites Collection View in Review Screen -->
+      <div id="review-favorites-container" class="hidden flex-1 overflow-y-auto space-y-2 py-1 pr-0.5 min-h-0"></div>
+
+      <!-- 2. TOPIC SELECTOR & MODE CONTROLS (matched to Library layout) -->
+      <div class="flex-shrink-0 space-y-2 pt-1 pb-1">
+
+        <!-- Topic selector appears above mode buttons, matching Library -->
+        <div class="relative w-full" id="review-topic-popover-container">
+          <div id="review-topic-upward-menu" class="hidden absolute bottom-full mb-1.5 left-0 right-0 z-40 theme-surface border theme-line rounded-2xl theme-shadow overflow-hidden backdrop-blur-xl">
+            <div class="px-3.5 py-2 border-b theme-line flex items-center justify-between text-[11px] font-black theme-muted uppercase tracking-wider theme-surface">
+              <span>Select Topic (A-Z)</span>
+              <span id="review-topic-menu-count" class="theme-text">0 Topics</span>
+            </div>
+            <div id="review-topic-options-list" class="max-h-48 overflow-y-auto p-1.5 space-y-1"></div>
+          </div>
+
+          <button type="button" id="btn-review-topic-selector" class="min-h-[46px] w-full px-3.5 py-2 theme-surface border theme-line rounded-xl text-sm font-bold theme-text flex items-center justify-between active:scale-[0.99] transition-all theme-shadow">
+            <div class="flex items-center gap-2 truncate">
+              <i class="ph-bold ph-folder-notch theme-primary-text text-base"></i>
+              <span id="review-selected-topic-label" class="truncate">Topic: All Topics</span>
+            </div>
+            <i id="review-topic-chevron" class="ph-bold ph-caret-up theme-muted transition-transform"></i>
+          </button>
+        </div>
+
+        <!-- Practice modes -->
+        <div class="flex items-center gap-2 w-full">
+          <button id="btn-mode-learning" type="button" aria-pressed="true" class="practice-mode-button flex-1 min-h-[46px] py-2 px-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all border flex items-center justify-center gap-1.5 active:scale-95 truncate" title="Daily practice" aria-label="Daily practice">
+            <i class="ph-bold ph-warning-circle text-base flex-shrink-0"></i>
+            <span class="truncate">Daily practice</span>
+          </button>
+
+          <button type="button" id="btn-bottom-fav" aria-label="Favorites Mode" title="Favorites Mode" aria-pressed="false" class="practice-mode-button w-[46px] h-[46px] min-w-[46px] min-h-[46px] aspect-square rounded-full flex-shrink-0 flex items-center justify-center transition-all active:scale-90 border relative">
+            <i id="bottom-fav-icon" class="ph-bold ph-heart text-xl"></i>
+          </button>
+
+          <button id="btn-mode-review" type="button" aria-pressed="false" class="practice-mode-button flex-1 min-h-[46px] py-2 px-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all border flex items-center justify-center gap-1.5 active:scale-95 truncate" title="Due reviews" aria-label="Due reviews">
+            <i class="ph-bold ph-check-circle text-base flex-shrink-0"></i>
+            <span class="truncate">Due reviews</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================= VIEW 2: ADD NEW WORDS TAB ================= -->
+    <section id="view-entry" class="view-panel hidden entry-view">
+      <header class="entry-heading"><p>Vocabulary</p><h2 id="entry-heading">Add to your library</h2></header>
+      <div class="entry-tabs" role="tablist" aria-label="Vocabulary entry">
+        <button id="btn-entry-single" type="button" role="tab" aria-controls="entry-phase-1" aria-selected="true">Single word</button>
+        <button id="btn-entry-code" type="button" role="tab" aria-controls="section-entry-code" aria-selected="false">Code</button>
+        <button id="btn-toggle-ai-library" type="button" role="tab" aria-controls="section-ai-library" aria-selected="false">AI Library</button>
+      </div>
+      <div id="entry-phase-1" role="tabpanel" aria-labelledby="btn-entry-single">
+        <form id="single-entry-form" class="entry-sheet" autocomplete="off">
+          <label for="input-word">Target Word</label><input id="input-word" class="entry-input target-input" type="text" maxlength="200" placeholder="e.g. resilient, give up" autofocus required>
+          <div class="quick-fill-row">
+            <button id="btn-entry-quickfill" type="button" class="entry-primary">
+              <span class="quick-fill-spinner" aria-hidden="true"></span>
+              <span>Quick Fill / Điền nhanh</span>
+            </button>
+            <p id="quickfill-status" role="status" aria-live="polite"></p>
+          </div>
+          <label for="confirm-input-meaning">Vietnamese Meaning</label><textarea id="confirm-input-meaning" class="entry-input" rows="2" maxlength="2000" lang="vi" placeholder="Nghĩa tiếng Việt…" required></textarea>
+          <details id="entry-details" class="entry-details"><summary>Pronunciation &amp; context</summary>
+            <div class="entry-detail-grid">
+              <label><span id="input-phonetic-label">IPA</span><input id="input-phonetic" class="entry-input" placeholder="/rɪˈzɪliənt/" maxlength="200"></label>
+              <label>POS<select id="input-pos" class="entry-input"><option value="">Unspecified</option><option value="n">n</option><option value="v">v</option><option value="adj">adj</option><option value="adv">adv</option><option value="pron">pron</option><option value="prep">prep</option><option value="conj">conj</option><option value="det">det</option><option value="interj">interj</option><option value="phrase">phrase</option></select></label>
+              <label class="entry-wide">Collocations <small>comma-separated</small><input id="input-collocations" class="entry-input" placeholder="highly resilient, resilient community"></label>
+              <label class="entry-wide">Synonyms <small>comma-separated</small><input id="input-synonyms" class="entry-input" placeholder="hardy, adaptable"></label>
+              <label class="entry-wide">Example Sentence<textarea id="input-example" class="entry-input" rows="2" maxlength="2000" placeholder="A resilient community can recover after a crisis."></textarea></label>
+              <label class="entry-wide">Cloze Sentence<textarea id="input-cloze" class="entry-input" rows="2" maxlength="2000" placeholder="A [ _____ ] community can recover after a crisis."></textarea></label>
+              <label class="entry-wide">Target sense <small>optional</small><input id="input-sense" class="entry-input" maxlength="2000"></label>
+              <label class="entry-wide">Usage notes <small>optional</small><textarea id="input-usage-notes" class="entry-input" rows="2" maxlength="4000"></textarea></label>
+            </div>
+          </details>
+          <label for="select-entry-topic">Topic</label><div class="entry-topic-row"><select id="select-entry-topic" class="entry-input"></select><button id="btn-quick-create-topic" type="button" class="entry-secondary">New topic</button></div>
+          <div id="inline-create-topic-box" class="entry-topic-row" hidden><label for="input-inline-topic-name" class="visually-hidden">Topic name</label><input id="input-inline-topic-name" class="entry-input" maxlength="200" placeholder="Topic name"><button id="btn-save-inline-topic" type="button" class="entry-secondary">Add</button></div>
+          <p id="entry-save-status" role="status" aria-live="polite" class="entry-status"></p>
+          <button id="btn-confirm-save" type="submit" class="entry-primary"><span id="btn-confirm-save-text">Save word</span></button>
+        </form>
+      </div>
+      <div id="section-entry-code" role="tabpanel" aria-labelledby="btn-entry-code" hidden>
+        <form id="deck-code-form" class="entry-sheet">
+          <label for="deck-code-input">Six-digit deck code</label>
+          <input id="deck-code-input" class="entry-input" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000" required>
+          <button type="submit" class="entry-primary">Preview deck</button>
+          <p id="deck-code-status" role="status"></p>
+        </form>
+      </div>
+      <div id="section-ai-library" role="tabpanel" aria-labelledby="btn-toggle-ai-library" class="entry-sheet ai-sheet" hidden>
+        <div id="ai-import-editor" class="ai-import-stage">
+          <p>Paste a list of English words, copy the prompt to your AI, then paste its reply here.</p>
+          <label for="ai-raw-words">Word list</label><textarea id="ai-raw-words" class="entry-input" rows="4" placeholder="resilient&#10;give up&#10;curriculum"></textarea>
+          <label for="ai-topic-choice">Topic</label>
+          <input id="ai-topic-choice" class="entry-input" list="ai-topic-list" maxlength="200" placeholder="keywords"><datalist id="ai-topic-list"></datalist>
+          <button id="btn-copy-ai-prompt" class="entry-secondary" type="button">Copy AI Prompt</button>
+          <label id="ai-prompt-preview-label" for="ai-prompt-preview" hidden>Prompt to copy</label><textarea id="ai-prompt-preview" class="entry-input" rows="5" readonly hidden></textarea>
+          <label for="import-raw-input">AI response</label><textarea id="import-raw-input" class="entry-input json-input" rows="7" spellcheck="false" placeholder="resilient | kiên cường | adj | A resilient team adapts."></textarea>
+          <label class="overwrite-label"><input id="import-opt-overwrite" type="checkbox"> Update matching words and keep their review history</label>
+          <label for="import-file-input">Or load a JSON or TXT file</label>
+          <input id="import-file-input" class="entry-input" type="file" accept=".json,.txt,application/json,text/plain">
+          <button id="btn-preview-import" class="entry-primary" type="button">Review words</button>
+        </div>
+        <section id="ai-import-preview" class="ai-import-stage" aria-labelledby="ai-import-preview-heading" hidden>
+          <h3 id="ai-import-preview-heading" tabindex="-1">Review words</h3>
+          <p id="ai-import-preview-summary"></p>
+          <details id="ai-import-issues" class="entry-details" hidden>
+            <summary id="ai-import-issues-heading">Items to check</summary>
+            <ul id="ai-import-issues-list" class="ai-review-list"></ul>
+          </details>
+          <label for="ai-import-topic">Target Topic</label>
+          <select id="ai-import-topic" class="entry-input"></select>
+          <label for="ai-import-new-topic">Or enter a new topic name</label>
+          <input id="ai-import-new-topic" class="entry-input" type="text" maxlength="200" autocomplete="off">
+          <ol id="ai-import-preview-list" class="ai-review-list" aria-label="Words ready for review" tabindex="0"></ol>
+          <div class="ai-review-actions">
+            <button id="btn-edit-import" class="entry-secondary" type="button">Back to edit</button>
+            <button id="btn-execute-import" class="entry-primary" type="button">Approve &amp; save to Library</button>
+          </div>
+        </section>
+        <p id="batch-import-status" class="entry-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="view-library" class="view-panel hidden h-full flex flex-col justify-between">
+      <div class="flex-shrink-0 flex items-center justify-between px-1 py-1 text-xs">
+        <span class="font-black theme-primary-text uppercase text-[10px] tracking-wide flex items-center gap-1">
+          <i class="ph-fill ph-diamond theme-primary-text"></i> Vocabulary Library
+        </span>
+        <div class="flex items-center gap-2">
+          <span id="lib-count-status" class="theme-muted font-extrabold text-[11px]">
+            Showing: 0 words
+          </span>
+          <button id="btn-lib-create-topic" class="theme-primary-text hover:theme-primary-text text-xs font-black flex items-center gap-1" title="New Topic">
+            <i class="ph-bold ph-plus-circle text-sm"></i> Topic
+          </button>
+        </div>
+      </div>
+
+      <div id="lib-topic-create-box" class="hidden flex-shrink-0 theme-surface p-2.5 rounded-xl border theme-line space-y-1.5 my-1">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-black theme-primary-text uppercase">Create New Topic</span>
+          <button id="btn-close-lib-topic-box" class="min-w-[32px] min-h-[32px] flex items-center justify-center theme-muted hover:theme-text"><i class="ph-bold ph-x text-base"></i></button>
+        </div>
+        <div class="flex gap-2">
+          <input type="text" id="input-lib-topic-name" placeholder="Topic name..."
+            class="min-h-[40px] flex-1 text-xs font-semibold px-3 py-1.5 theme-surface border theme-line rounded-lg outline-none theme-text" />
+          <button id="btn-save-lib-topic" class="min-h-[40px] px-3.5 theme-primary hover:theme-primary theme-on-primary rounded-lg text-xs font-extrabold active:scale-95 transition-all">
+            Save
+          </button>
+        </div>
+      </div>
+
+      <div id="library-list-container" class="flex-1 my-auto overflow-y-auto space-y-2 py-1 pr-0.5 min-h-0"></div>
+
+      <div class="flex-shrink-0 space-y-2 pt-1 pb-1">
+        <div class="relative w-full">
+          <i class="ph-bold ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 theme-muted text-base"></i>
+          <input type="text" id="lib-search-input" placeholder="Search words or meanings..."
+            class="min-h-[46px] h-[46px] w-full pl-10 pr-9 py-2 theme-surface border theme-line rounded-xl text-sm font-semibold outline-none theme-text placeholder:theme-muted focus:theme-line transition-all theme-shadow" />
+          <button id="btn-lib-clear-search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 theme-muted hover:theme-text p-1" title="Clear Search" aria-label="Clear Search">
+            <i class="ph-bold ph-x-circle text-base"></i>
+          </button>
+        </div>
+
+        <div class="relative w-full" id="lib-topic-popover-container">
+          <div id="lib-topic-upward-menu" class="hidden absolute bottom-full mb-1.5 left-0 right-0 z-40 theme-surface border theme-line rounded-2xl theme-shadow overflow-hidden backdrop-blur-xl">
+            <div class="px-3.5 py-2 border-b theme-line flex items-center justify-between text-[11px] font-black theme-muted uppercase tracking-wider theme-surface">
+              <span>Select / Manage Topics (A-Z)</span>
+              <span id="lib-topic-menu-count" class="theme-primary-text">0 Topics</span>
+            </div>
+            <div id="lib-topic-options-list" class="max-h-48 overflow-y-auto p-1.5 space-y-1"></div>
+          </div>
+
+          <button type="button" id="btn-lib-topic-selector" class="min-h-[46px] w-full px-3.5 py-2 theme-surface border theme-line rounded-xl text-sm font-bold theme-text flex items-center justify-between active:scale-[0.99] transition-all theme-shadow">
+            <div class="flex items-center gap-2 truncate">
+              <i class="ph-bold ph-folder-notch theme-primary-text text-base"></i>
+              <span id="lib-selected-topic-label" class="truncate">Topic: All Topics</span>
+            </div>
+            <i id="lib-topic-chevron" class="ph-bold ph-caret-up theme-muted transition-transform"></i>
+          </button>
+        </div>
+
+        <!-- Bottom Controls: [Unknown] [♡ Favorites Collection] [Known] -->
+        <div class="flex items-center gap-2 w-full">
+          <button id="btn-lib-tab-unknown" type="button" aria-pressed="true" class="practice-mode-button flex-1 min-h-[46px] py-2 px-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all border flex items-center justify-center gap-1.5 theme-shadow active:scale-95 truncate" title="Unknown Vocabulary">
+            <i class="ph-bold ph-warning-circle text-base flex-shrink-0 theme-warning-text"></i>
+            <span class="truncate">Unknown</span>
+          </button>
+
+          <button type="button" id="btn-lib-tab-favorites" aria-label="Favorites Collection" aria-pressed="false" title="Favorites Collection" class="practice-mode-button w-[46px] h-[46px] min-w-[46px] min-h-[46px] aspect-square rounded-full flex-shrink-0 flex items-center justify-center theme-shadow transition-all active:scale-90 border relative">
+            <i id="lib-bottom-fav-icon" class="ph-bold ph-heart text-xl"></i>
+          </button>
+
+          <button id="btn-lib-tab-known" type="button" aria-pressed="false" class="practice-mode-button flex-1 min-h-[46px] py-2 px-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all border flex items-center justify-center gap-1.5 active:scale-95 truncate" title="Mastered Vocabulary">
+            <i class="ph-bold ph-check-circle text-base flex-shrink-0"></i>
+            <span class="truncate">Mastered</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-in-class-check" class="view-panel check-view hidden" aria-labelledby="check-heading">
+      <header class="entry-heading"><h2 id="check-heading" tabindex="-1">In-Class Check</h2></header>
+
+      <section id="check-intro" class="check-panel" aria-labelledby="check-intro-heading" hidden>
+        <h3 id="check-intro-heading">Ready to check your recall?</h3>
+        <p>Read the Vietnamese meaning and type the English word that fits.</p>
+        <p class="check-count">Words in this check <strong id="check-available-count">0</strong></p>
+        <p id="check-pool-description" class="check-pool-description"></p>
+        <div class="check-actions">
+          <button type="button" id="btn-check-start" class="entry-primary">Start check</button>
+          <button type="button" data-check-done class="entry-secondary">Back to Practice</button>
+        </div>
+      </section>
+
+      <section id="check-empty" class="check-panel" aria-labelledby="check-empty-heading" hidden>
+        <h3 id="check-empty-heading" tabindex="-1">No level 2–4 words to check yet</h3>
+        <p>Words at recall levels 4, 3 and 2 are eligible. Continue practising to add words to this check.</p>
+        <div class="check-actions">
+          <button type="button" data-check-done class="entry-primary">Back to Practice</button>
+        </div>
+      </section>
+
+      <section id="check-question" class="check-panel" aria-labelledby="check-question-heading" hidden>
+        <h3 id="check-question-heading" class="visually-hidden">Recall prompt</h3>
+        <div class="check-prompt" role="status" aria-atomic="true">
+          <p id="check-progress" class="check-progress"></p>
+          <div>
+            <p class="check-prompt-label">Vietnamese meaning</p>
+            <p id="check-meaning" class="check-meaning" lang="vi" dir="auto"></p>
+          </div>
+          <p id="check-cloze" class="check-cloze" lang="en"></p>
+        </div>
+        <form id="check-form" class="check-form" autocomplete="off">
+          <label for="check-answer">English word or phrase</label>
+          <input id="check-answer" class="entry-input" type="text" aria-describedby="check-meaning check-cloze" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="200">
+          <button type="submit" class="entry-primary">Submit answer</button>
+        </form>
+      </section>
+
+      <section id="check-results" class="check-panel" aria-labelledby="check-results-heading" hidden>
+        <h3 id="check-results-heading" tabindex="-1">Check complete</h3>
+        <dl class="check-result-metrics">
+          <div><dt>Overall score</dt><dd id="check-score"></dd></div>
+          <div><dt>Completion time</dt><dd id="check-time"></dd></div>
+        </dl>
+        <section class="check-answer-review" aria-labelledby="check-answer-review-heading">
+          <h4 id="check-answer-review-heading">Answer review</h4>
+          <ol id="check-answer-list" class="check-answer-list"></ol>
+        </section>
+        <p id="check-history-status" class="check-status" role="status"></p>
+        <button type="button" id="btn-check-save-history" class="entry-secondary" hidden>Retry saving history</button>
+        <div id="check-missed" class="check-missed" hidden>
+          <h4>Words to review</h4>
+          <ul id="check-missed-list"></ul>
+        </div>
+        <div class="check-actions">
+          <button type="button" id="btn-check-review-misses" class="entry-primary" hidden>Add missed words to review queue</button>
+          <button type="button" data-check-done class="entry-secondary">Done / Back to Practice</button>
+        </div>
+      </section>
+      <details id="check-progress-panel" class="check-panel check-progress-panel">
+        <summary>Learning Progress</summary>
+        <section class="learning-analytics" aria-labelledby="stats-heading">
+          <h3 id="stats-heading">Learning Analytics &amp; Stats</h3>
+          <div class="profile-section">
+            <h4>Today</h4>
+            <dl class="stats-grid">
+              <div><dt>Recall attempts</dt><dd id="stats-attempts">0</dd></div>
+              <div><dt>Words recalled</dt><dd id="stats-recalled">0</dd></div>
+            </dl>
+          </div>
+          <div class="profile-section">
+            <h4>Library</h4>
+            <dl class="stats-grid">
+              <div><dt>Total words</dt><dd id="stats-total">0</dd></div>
+              <div><dt>New words</dt><dd id="stats-new">0</dd></div>
+              <div><dt>Reviews due</dt><dd id="stats-due">0</dd></div>
+              <div><dt>Mastered</dt><dd id="stats-mastered">0</dd></div>
+            </dl>
+          </div>
+        </section>
+      </details>
+      <p id="check-status" class="check-status" role="status"></p>
+    </section>
+
+  </main>
+
+  <!-- MODALS -->
+  <!-- Note: Quick Import modal redesigned and moved inline into view-entry as #section-ai-library directly below Switch to Enter Topic -->
+  <div id="modal-quick-import" class="hidden" aria-hidden="true"></div>
+
+  <div id="modal-merge-topics" class="hidden fixed inset-0 z-50 theme-backdrop backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="theme-surface border theme-line w-full max-w-sm rounded-3xl theme-shadow p-4 space-y-3.5 theme-text">
+      <div class="flex items-center justify-between border-b theme-line pb-2.5">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl theme-accent-soft theme-primary-text border theme-line flex items-center justify-center">
+            <i class="ph-bold ph-git-merge text-lg"></i>
+          </div>
+          <div>
+            <h3 class="font-black text-sm theme-text">Merge Topics</h3>
+            <p class="text-[10px] theme-muted">Combine multiple topics into one</p>
+          </div>
+        </div>
+        <button id="btn-close-merge-modal" type="button" class="theme-muted hover:theme-text"><i class="ph-bold ph-x text-lg"></i></button>
+      </div>
+
+      <div class="space-y-2">
+        <label class="block text-[11px] font-extrabold uppercase theme-muted tracking-wider">1. Select topics to merge (2+ required):</label>
+        <div id="merge-topic-checkboxes" class="max-h-36 overflow-y-auto p-2 theme-surface rounded-xl border theme-line space-y-1.5 text-xs"></div>
+      </div>
+
+      <div class="space-y-1">
+        <label class="block text-[11px] font-extrabold uppercase theme-muted tracking-wider">2. New topic name:</label>
+        <input type="text" id="input-merge-new-name" placeholder="Enter combined topic name..."
+          class="min-h-[44px] w-full px-3 py-2 theme-surface border theme-line rounded-xl text-xs font-bold theme-text outline-none focus:theme-line" />
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 pt-2">
+        <button id="btn-cancel-merge" type="button" class="min-h-[44px] py-2 theme-surface hover:theme-surface theme-text font-extrabold text-xs rounded-xl border theme-line">Cancel</button>
+        <button id="btn-confirm-merge" type="button" class="min-h-[44px] py-2 theme-primary hover:theme-primary theme-on-primary font-extrabold text-xs rounded-xl theme-shadow flex items-center justify-center gap-1.5">
+          <i class="ph-bold ph-git-merge text-base"></i> Merge Topics
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-settings" class="deck-modal" role="dialog" lang="vi" aria-modal="true" aria-labelledby="settings-heading" hidden>
+    <section class="deck-dialog settings-dialog">
+      <div class="user-guide-header">
+        <h2 id="settings-heading" tabindex="-1">Cài đặt</h2>
+        <button id="btn-close-settings" type="button" class="drawer-control drawer-icon-button" aria-label="Đóng cài đặt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div id="settings-main" class="settings-content">
+        <section class="language-settings">
+          <fieldset id="interface-language" class="lexical-appearance language-flags">
+            <legend>Interface language</legend>
+            <label title="English"><input type="radio" name="interface-language" value="en" aria-label="English" lang="en" checked><span class="palette-strip flag-tile" data-flag="en" aria-hidden="true"></span></label>
+            <label title="Tiếng Việt"><input type="radio" name="interface-language" value="vi" aria-label="Tiếng Việt" lang="vi"><span class="palette-strip flag-tile" data-flag="vi" aria-hidden="true"></span></label>
+            <label title="简体中文"><input type="radio" name="interface-language" value="zh" aria-label="简体中文" lang="zh-Hans"><span class="palette-strip flag-tile" data-flag="zh" aria-hidden="true"></span></label>
+          </fieldset>
+          <fieldset id="learning-language" class="lexical-appearance language-flags">
+            <legend>Learning language</legend>
+            <label title="English"><input type="radio" name="learning-language" value="en" aria-label="English" lang="en" checked><span class="palette-strip flag-tile" data-flag="en" aria-hidden="true"></span></label>
+            <label title="Français"><input type="radio" name="learning-language" value="fr" aria-label="Français" lang="fr"><span class="palette-strip flag-tile" data-flag="fr" aria-hidden="true"></span></label>
+            <label title="中文（普通话）"><input type="radio" name="learning-language" value="zh" aria-label="中文（普通话）" lang="zh-Hans"><span class="palette-strip flag-tile" data-flag="zh" aria-hidden="true"></span></label>
+          </fieldset>
+        </section>
+        <fieldset class="lexical-appearance">
+          <legend>Giao diện</legend>
+          <label title="Giấy ngà – Xanh mực"><input type="radio" name="lexical-theme" value="ivory" aria-label="Giấy ngà – Xanh mực" checked><span class="palette-strip" data-palette="ivory" aria-hidden="true"></span></label>
+          <label title="Sương xanh – Chàm"><input type="radio" name="lexical-theme" value="mist" aria-label="Sương xanh – Chàm"><span class="palette-strip" data-palette="mist" aria-hidden="true"></span></label>
+          <label title="Mận đêm – Tím sương"><input type="radio" name="lexical-theme" value="plum" aria-label="Mận đêm – Tím sương"><span class="palette-strip" data-palette="plum" aria-hidden="true"></span></label>
+        </fieldset>
+        <div class="ai-import-stage">
+          <button id="btn-update-old-vocabulary" type="button" class="entry-secondary">Cập nhật bộ từ cũ</button>
+          <p class="deck-import-profile">Bổ sung nghĩa, IPA, loại từ, từ đồng nghĩa, cụm từ, ví dụ và cloze còn trống khi có dữ liệu tra cứu.</p>
+          <p id="vocabulary-update-status" class="deck-dialog-status" role="status" aria-live="polite"></p>
+          <button id="btn-cancel-vocabulary-update" type="button" class="entry-secondary" hidden>Dừng cập nhật</button>
+        </div>
+        <section id="practice-settings" class="settings-section" aria-labelledby="practice-preferences-heading">
+          <h3 id="practice-preferences-heading">Practice Settings &amp; Preferences</h3>
+          <section id="practice-daily-limits" class="profile-section settings-fields" tabindex="-1" aria-labelledby="daily-limits-heading">
+            <h4 id="daily-limits-heading">Daily limits</h4>
+            <p id="settings-limit-help">Leave a limit blank for unlimited. Use 0 to skip that category. Repeating a reviewed card does not use another review slot.</p>
+            <div class="settings-limit-grid">
+              <label>Maximum new words per day
+                <input id="setting-daily-new-limit" class="entry-input" type="number" min="0" step="1" max="9007199254740991"
+                  inputmode="numeric" placeholder="Unlimited" aria-describedby="settings-limit-help">
+              </label>
+              <label>Maximum review cards per day
+                <input id="setting-daily-review-limit" class="entry-input" type="number" min="0" step="1" max="9007199254740991"
+                  inputmode="numeric" placeholder="Unlimited" aria-describedby="settings-limit-help">
+              </label>
+            </div>
+          </section>
+          <div class="profile-section settings-fields">
+            <h4>Audio and sound</h4>
+            <label class="entry-check"><input id="setting-auto-pronounce" type="checkbox" checked> Auto-pronounce words</label>
+            <label class="entry-check"><input id="setting-sound-effects" type="checkbox" checked> Sound effects</label>
+            <p>In Vietnamese to English recall, pronunciation waits until you check or reveal the answer.</p>
+          </div>
+        </section>
+        <button id="btn-settings-guide" type="button" class="entry-secondary settings-guide-button" aria-controls="settings-guide" aria-expanded="false">Hướng dẫn nhanh</button>
+      </div>
+      <section id="settings-guide" class="settings-content user-guide-dialog" aria-labelledby="settings-guide-heading" hidden>
+        <button id="btn-back-settings" type="button" class="entry-secondary settings-guide-button">← Quay lại cài đặt</button>
+        <h3 id="settings-guide-heading">Hướng dẫn nhanh</h3>
+        <p class="user-guide-notice"><strong>Học sinh bắt buộc phải học đều đặn từng ngày. Thầy sẽ kiểm tra bài trực tiếp vào đầu mỗi buổi học trên lớp (In-Class Check)!</strong></p>
+        <dl class="user-guide-tools">
+          <div><dt>Quick Fill / Điền nhanh</dt><dd>Trong Add New Words, bấm Điền nhanh để tra nghĩa tiếng Việt, IPA, cụm từ đi kèm, câu ví dụ và câu điền từ khi có dữ liệu. Một số ví dụ lấy từ <a class="example-source" href="https://tatoeba.org/" target="_blank" rel="noopener noreferrer">Tatoeba</a> (CC BY 2.0 FR hoặc CC0 1.0).</dd></div>
+          <div><dt>Chia sẻ bộ từ (Deck Sharing)</dt><dd>Trong Library, chọn Share Deck để lấy mã 6 số có hiệu lực 72 giờ. Học sinh nhập mã ở mục Code, chọn chủ đề rồi xác nhận.</dd></div>
+          <div><dt>Chế độ kiểm tra trên lớp (In-Class Check)</dt><dd>Ưu tiên mức 4 → 3 → 2. Nếu đủ 15 từ chưa kiểm tra trong 7 ngày, đề có 15 câu. Nếu thiếu, đề lấy hết các từ đó rồi bù từ ôn lên tối đa 25 câu. Lịch sử chỉ ghi khi hoàn thành bài.</dd></div>
+          <div><dt>ArcadeSpace &amp; GrammarSpace</dt><dd>Chuyển nhanh giữa các không gian học tập từ menu chính.</dd></div>
+        </dl>
+      </section>
+    </section>
+  </div>
+
+  <div id="modal-import-deck" class="deck-modal" role="dialog" aria-modal="true" aria-labelledby="import-deck-title" hidden>
+    <section class="deck-dialog">
+      <p class="deck-dialog-kicker">Import shared deck</p>
+      <h2 id="import-deck-title"></h2>
+      <p class="deck-import-profile">Import to <strong id="import-deck-profile"></strong></p>
+      <label for="shared-import-topic">Target Topic</label>
+      <select id="shared-import-topic" class="entry-input" aria-describedby="shared-import-topic-help"></select>
+      <p id="shared-import-topic-help" class="deck-import-profile"></p>
+      <label id="shared-import-new-topic-label" for="shared-import-new-topic" hidden>New topic name</label>
+      <input id="shared-import-new-topic" class="entry-input" type="text" maxlength="200" autocomplete="off" hidden>
+      <dl class="deck-import-counts">
+        <div><dt>Total cards</dt><dd id="import-deck-total">0</dd></div>
+        <div><dt>Brand-new cards</dt><dd id="import-deck-new">–</dd></div>
+        <div><dt>Existing cards</dt><dd id="import-deck-existing">–</dd></div>
+      </dl>
+      <p id="import-deck-status" class="deck-dialog-status" role="status" aria-live="polite"></p>
+      <div class="deck-dialog-actions">
+        <button id="btn-cancel-deck-import" type="button" class="entry-secondary">Cancel</button>
+        <button id="btn-confirm-deck-import" type="button" class="entry-primary" disabled>Import to My Library</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="modal-share-code" class="deck-modal" role="dialog" aria-modal="true" aria-labelledby="share-code-heading" hidden>
+    <section class="deck-dialog">
+      <h2 id="share-code-heading">Share deck code</h2>
+      <label for="shared-deck-code">Six-digit code</label>
+      <input id="shared-deck-code" class="entry-input" type="text" readonly>
+      <p id="share-code-status" class="deck-dialog-status" role="status" aria-live="polite"></p>
+      <div class="deck-dialog-actions">
+        <button id="btn-close-share-code" type="button" class="entry-secondary">Close</button>
+        <button id="btn-copy-share-code" type="button" class="entry-primary">Copy Code</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="modal-login" role="dialog" aria-modal="true" aria-labelledby="login-heading" class="fixed inset-0 z-50 theme-backdrop backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="playing-card-frame w-full max-w-sm rounded-3xl p-5 theme-shadow text-center space-y-3.5 relative">
+      <div class="space-brand space-brand--ls" style="--space-brand-size:4rem">
+        <span class="space-brand__mark">&gt;/_</span>
+      </div>
+      <div>
+        <h3 id="login-heading" class="text-xl font-black theme-text">Welcome to LexicalSpace</h3>
+        <p class="text-xs theme-muted mt-1 font-medium">Enter your username to open your profile.</p>
+      </div>
+      <input type="text" id="input-username" aria-label="Username" maxlength="100" placeholder="e.g. Alex, Linh..."
+        class="min-h-[48px] w-full text-center text-base font-bold px-4 py-2.5 theme-surface border theme-line rounded-xl outline-none focus:theme-line theme-text" />
+      <button id="btn-login-submit" type="button" disabled class="min-h-[48px] w-full py-2.5 theme-primary hover:theme-primary active:scale-95 theme-on-primary font-extrabold text-sm rounded-xl theme-shadow transition-all disabled:opacity-50">
+        Sign In
+      </button>
+      <button id="btn-continue-guest" type="button" class="entry-secondary" aria-describedby="login-guest-help" disabled>Continue as guest</button>
+      <p id="login-guest-help" class="text-xs theme-muted">Guest vocabulary and progress are saved in this browser.</p>
+      <p id="login-status" class="text-sm theme-text" role="status" aria-live="polite">Opening your library…</p>
+      <button id="btn-startup-retry" type="button" class="entry-secondary" hidden>Try again</button>
+      <a id="link-startup-reload" class="entry-secondary" href="" hidden>Reload LexicalSpace</a>
+      <button id="btn-login-cancel" type="button" class="hidden text-xs font-bold theme-text">Cancel</button>
+    </div>
+  </div>
+
+  <script type="module" src="./js/features/interface-language.js?v=44.67.0-583176a829"></script>
+  <script id="lexicalspace-app" type="module" src="./js/main.js"></script>
+<script src="portfolio-preview.js"></script></body>
+</html>

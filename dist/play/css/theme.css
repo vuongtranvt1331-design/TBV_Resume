@@ -1,0 +1,158 @@
+html[data-lexical-theme="ivory"], .palette-strip[data-palette="ivory"] {
+  --page-bg: #F5F1E8;
+  --surface: #FFFCF6;
+  --ink: #263647;
+  --primary: #285673;
+  --line: #D9D2C4;
+  --accent-soft: #DFE9E8;
+  --muted: #566675;
+  --on-primary: #FFFFFF;
+}
+html[data-lexical-theme="mist"], .palette-strip[data-palette="mist"] {
+  --page-bg: #EDF2F8;
+  --surface: #FCFDFF;
+  --ink: #26334C;
+  --primary: #425C9D;
+  --line: #CAD5E3;
+  --accent-soft: #E3EAF8;
+  --muted: #54627A;
+  --on-primary: #FFFFFF;
+}
+html[data-lexical-theme="plum"], .palette-strip[data-palette="plum"] {
+  --page-bg: #252333;
+  --surface: #312F40;
+  --ink: #F2EDF5;
+  --primary: #C6BAE9;
+  --line: #514C63;
+  --accent-soft: #454057;
+  --muted: #C1B9CA;
+  --on-primary: #292339;
+}
+html[data-lexical-theme="plum"] {
+  color-scheme: dark;
+  --danger: #ffadb8;
+  --danger-soft: #512f39;
+  --warning: #f2cf83;
+  --warning-soft: #493e28;
+  --success: #94dfb7;
+  --success-soft: #29473c;
+  --shadow: 0 4px 12px rgb(0 0 0 / 22%);
+  --overlay: rgb(7 12 17 / 65%);
+}
+.lexical-appearance { display: flex; gap: 8px; margin: 0; padding: 0; border: 0; }
+.lexical-appearance legend { margin-bottom: 6px; font-weight: 700; }
+.lexical-appearance label { position: relative; flex: 1; min-width: 0; cursor: pointer; }
+.lexical-appearance input {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer;
+}
+.palette-strip {
+  display: block; position: relative; pointer-events: none; height: 44px; border-radius: 8px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .18);
+  background: linear-gradient(115deg, var(--page-bg) 20%, var(--surface) 20% 40%,
+    var(--ink) 40% 60%, var(--primary) 60% 80%, var(--line) 80%);
+}
+.lexical-appearance input:checked + .palette-strip::after {
+  content: "✓"; display: grid; place-items: center; position: absolute; right: 4px; bottom: 4px;
+  width: 18px; height: 18px; border-radius: 50%; background: var(--ink); color: var(--surface);
+  font: bold 13px/1 system-ui;
+}
+.lexical-appearance input:focus-visible + .palette-strip { outline: 2px solid currentColor; outline-offset: 2px; }
+html[data-lexical-theme="plum"] .grade-0 { --grade-bg: var(--danger-soft); --grade-text: var(--danger); }
+html[data-lexical-theme="plum"] .grade-1 { --grade-bg: var(--warning-soft); --grade-text: var(--warning); }
+html[data-lexical-theme="plum"] .grade-2 { --grade-bg: var(--success-soft); --grade-text: var(--success); }
+html[data-lexical-theme="plum"] .grade-3 { --grade-bg: var(--accent-soft); --grade-text: var(--primary); --grade-border: var(--primary); }
+html[data-lexical-theme="plum"] :is(.check-answer-yours, .check-answer-badge.is-incorrect) {
+  background: var(--danger-soft); color: var(--danger);
+}
+html[data-lexical-theme="plum"] :is(.check-answer-target, .check-answer-yours.is-correct, .check-answer-badge.is-correct, .check-answer-audio:hover) {
+  background: var(--success-soft); color: var(--success);
+}
+.theme-surface { background-color: var(--surface); }
+.theme-text { color: var(--ink); }
+.theme-muted { color: var(--muted); }
+.theme-primary { background-color: var(--primary); }
+.theme-primary-text { color: var(--primary); }
+.theme-on-primary { color: var(--on-primary); }
+.theme-line { border-color: var(--line); }
+.theme-shadow { box-shadow: var(--shadow); }
+.theme-accent-soft { background-color: var(--accent-soft); }
+.theme-backdrop { background-color: var(--overlay); }
+.theme-danger-surface { background-color: var(--danger-soft); }
+.theme-danger-text { color: var(--danger); }
+.theme-success-text { color: var(--success); }
+.theme-warning-text { color: var(--warning); }
+.hover\:theme-surface:hover { background-color: var(--page-bg); }
+.hover\:theme-primary:hover { background-color: var(--primary); filter: brightness(.97); }
+.hover\:theme-text:hover { color: var(--ink); }
+.hover\:theme-primary-text:hover { color: var(--primary); }
+.hover\:theme-on-primary:hover { color: var(--on-primary); }
+.focus\:theme-line:focus { border-color: var(--primary); }
+.placeholder\:theme-muted::placeholder { color: var(--muted); }
+::selection { color: var(--on-primary); background: var(--primary); }
+
+body { background: var(--page-bg); color: var(--ink); }
+main { background: var(--surface); border-radius: 18px; }
+h1, h2, h3, h4, h5, h6, input, textarea, select { color: var(--ink); }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+input, textarea, select { accent-color: var(--primary); }
+.app-topbar, #drawer, .profile-dropdown, .deck-dialog,
+.entry-sheet, .check-panel, .profile-section {
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.app-topbar, #drawer { border-color: var(--line); }
+.deck-dialog-kicker, .entry-heading p, .entry-sheet p, .deck-import-profile, .deck-dialog-status {
+  color: var(--muted);
+}
+.entry-heading h2, .check-panel h3, .check-meaning { color: var(--ink); }
+.library-rail-button, .topic-option .topic-option-actions button,
+.topbar-menu-button, .drawer-icon-button, .entry-secondary {
+  color: var(--primary);
+  background: var(--surface);
+  border-color: var(--line);
+}
+.library-rail-button:hover, .topbar-menu-button:hover, .drawer-icon-button:hover,
+.entry-secondary:hover, .topic-option-actions button:hover {
+  color: var(--primary);
+  background: var(--accent-soft);
+}
+.library-rail-button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--primary); }
+.library-rail-button[data-action="delete"], .topic-option-actions button[data-deck-action="delete"] { color: var(--danger); }
+.library-rail-button[data-action="mastery"] { color: var(--success); }
+.library-rail-button[data-action="mastery"][aria-pressed="true"] { color: var(--danger); }
+.library-rail-button[data-action="favorite"][aria-pressed="true"],
+.library-rail-button[data-action="favorite"][aria-pressed="true"] svg { color: var(--danger); fill: var(--danger); }
+.entry-primary, #btn-login-submit, #btn-fc-reveal, #btn-fc-previous,
+.profile-avatar-button {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.entry-primary:hover, .profile-avatar-button:hover { background: var(--primary); filter: brightness(.97); }
+.drawer-nav .nav-item[aria-current="page"] :is(svg, i) { color: var(--on-primary); }
+.entry-tabs button[aria-selected="true"],
+.recall-direction-segments input:checked + span { color: var(--on-primary); background: var(--primary); }
+.entry-tabs button:not([aria-selected="true"]), .recall-direction-segments span { color: var(--muted); }
+.topbar-settings-button { color: var(--primary); background: var(--surface); }
+.topbar-settings-button:hover { background: var(--accent-soft); }
+.profile-connection-dot { border-color: var(--surface); }
+mark { background: var(--accent-soft); color: var(--ink); }
+.entry-input, .context-field { color: var(--ink); background: var(--surface); border-color: var(--line); }
+.startup-loader, .space-loader { background: var(--page-bg); color: var(--ink); }
+.space-brand--ls, .space-brand--gs, .space-brand--as { color: var(--primary); background: var(--surface); border-color: var(--line); box-shadow: var(--shadow); }
+.space-brand--ls .space-brand__mark, .space-loader--ls [data-loader-lead],
+.space-loader--ls [data-loader-text], .space-loader--ls [data-loader-cursor] {
+  color: var(--primary);
+  background: none;
+  -webkit-text-fill-color: var(--primary);
+  text-shadow: none;
+}
+button:disabled, .recall-action-bar button:disabled, .topic-option-actions button:disabled,
+#modal-login #btn-login-submit:disabled, .ai-review-actions button:disabled,
+#btn-fc-previous:disabled, #btn-fc-reveal:disabled {
+  background: var(--line);
+  border-color: var(--line);
+  color: var(--muted);
+  opacity: 1;
+}
+.library-rail-button:disabled, .recall-card-tools button:disabled { opacity: 1; }
