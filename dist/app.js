@@ -14,6 +14,12 @@ function startIntro() {
     if (introCancelled) { window.__swarmRebuild?.stop(false); return; }
   };
   document.body.appendChild(script);
+  // Last-resort recovery if initialization or animation cannot finish.
+  setTimeout(() => {
+    if (!document.documentElement.classList.contains('swarm-pending')) return;
+    window.__swarmRebuild?.stop(false);
+    window.__showPortfolio?.();
+  }, 60000);
 }
 const sectionLinks = [...document.querySelectorAll('.nav-section')];
 const sections = sectionLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);

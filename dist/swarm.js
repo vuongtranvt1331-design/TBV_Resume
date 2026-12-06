@@ -234,6 +234,8 @@
   // Copy one element's computed style onto its clone, fix up media sources.
   // ::before / ::after become real spans so icons, chevrons and separators survive.
   function pseudoClone(src, which) {
+    // The page's temporary white veil is not part of the design being rebuilt.
+    if (src === document.documentElement && which === "::before" && src.classList.contains("swarm-pending")) return null;
     const ps = getComputedStyle(src, which);
     const c = ps.content;
     if (!c || c === "none" || c === "normal" || ps.display === "none") return null;
@@ -770,6 +772,7 @@
     // Their boxes aren't exposed, so derive them from the host box and the pseudo's insets.
     const PSEUDO_EL = { localName: "pseudo" };
     function emitPseudoBox(el, cs, r, ctx, which, empty) {
+      if (el === document.documentElement && which === "::before" && el.classList.contains("swarm-pending")) return;
       const ps = getComputedStyle(el, which);
       const c = ps.content;
       if (!c || c === "none" || c === "normal" || ps.display === "none" || ps.visibility !== "visible") return;
@@ -3715,6 +3718,23 @@
       this.last = now;
       try {
         this.engine.step(dt);
+        // If the remaining jobs cannot make progress, reveal the real page rather than leave a white screen.
+        if (this.engine.started && !this.complete && this.model) {
+          if (this._lastDone !== this.engine.doneCount) {
+            this._lastDone = this.engine.doneCount;
+            this._lastProgress = now;
+          }
+          const idleFor = now - (this._lastProgress || now);
+          const working = this.engine.cursors.some(c => c.task);
+          if ((!working && idleFor > 8000) || idleFor > 25000) {
+            for (const c of this.engine.cursors) {
+              c.task = null; c.gen = null; c.follow = true; c.leaving = false; c.ov = null; c.shape = "arrow";
+            }
+            this.engine.flocking = true;
+            this.engine.endTime = this.engine.time;
+            this.onComplete();
+          }
+        }
         if (this.tour) this.tourStep(dt);
         this.view.render(this.engine);
         if (!this._hudT || now - this._hudT > 200) {
