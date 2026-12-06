@@ -2,6 +2,8 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>html.swarm-pending::before{content:"";position:fixed;inset:0;z-index:2147483646;background:#fff;opacity:1;pointer-events:none;transition:opacity .6s ease}html.swarm-pending.swarm-revealing::before{opacity:0}</style>
+  <script>document.documentElement.classList.add('swarm-pending');window.__showPortfolio=function(){const root=document.documentElement;if(!root.classList.contains('swarm-pending'))return;root.classList.add('swarm-revealing');setTimeout(()=>root.classList.remove('swarm-pending','swarm-revealing'),650)};</script>
   <meta name="description" content="Trần Bá Vương — giáo dục, học tập và những trải nghiệm tương tác.">
   <title>Trần Bá Vương — Những điều mình đang xây dựng</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,5 +47,5 @@
     <section class="contact screen-section" id="contact"><div class="wrap contact-inner"><div class="eyebrow"><span class="spark">✳</span> BẠN ĐANG TÌM ĐỒNG ĐỘI?</div><h2>Một giáo viên tiếng Anh yêu nghề.</h2><h3>Kiêm người thích mày mò công nghệ.</h3><p>Mình có kinh nghiệm giảng dạy, điều phối học thuật và hỗ trợ học viên. Mình cũng thích tìm hiểu công nghệ, sử dụng công cụ số và sẵn sàng hỗ trợ những vấn đề IT cơ bản trong công việc.</p><p class="contact-invitation">Nếu bạn đang tìm một người như vậy, hãy liên hệ với mình nhé!</p><p><a href="mailto:vuongtran.vt1331@gmail.com">vuongtran.vt1331@gmail.com</a> · <a href="tel:0393602089">0393 602 089</a><br>Xuân Đỉnh, Bắc Từ Liêm, Hà Nội</p><div class="socials"><a class="social" href="https://www.facebook.com/leoooleoooe/?locale=vi_VN" target="_blank" rel="noopener noreferrer"><b>f</b> Facebook</a><a class="social" href="https://zalo.me/0393602089" target="_blank" rel="noopener noreferrer"><b>Z</b> Zalo</a><a class="social" href="https://www.instagram.com/myfriendvuong/" target="_blank" rel="noopener noreferrer"><b>◎</b> Instagram</a><a class="social" href="https://www.linkedin.com/in/tvuong131/" target="_blank" rel="noopener noreferrer"><b>in</b> LinkedIn</a></div><div class="contact-end"><strong>V<span>.</span></strong><span>TRẦN BÁ VƯƠNG<br><small>MADE WITH CURIOSITY ✳</small></span><a href="#top">Về đầu trang ↑</a></div></div></section>
   </main>
   <script src="play/apps/space-dominators/background.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js" onerror="window.__showPortfolio()"></script>
 </body></html>

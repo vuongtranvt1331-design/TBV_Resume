@@ -3,11 +3,13 @@ let introCancelled = false;
 function stopIntro() {
   if (window.__swarmRebuild?.app?.complete) return;
   introCancelled = true;
+  window.__showPortfolio?.();
   if (window.__swarmRebuild) window.__swarmRebuild.stop(false);
 }
 function startIntro() {
   const script = document.createElement('script');
   script.src = 'swarm.js';
+  script.onerror = () => window.__showPortfolio?.();
   script.onload = () => {
     if (introCancelled) { window.__swarmRebuild?.stop(false); return; }
   };

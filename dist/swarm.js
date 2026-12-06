@@ -1682,7 +1682,7 @@
       this._rulersOn = false;
 
       const pb = env.pageBg;
-      this.bg.style.backgroundColor = pb.color;
+      this.bg.style.backgroundColor = "#fff";
       const rgb = (pb.color.match(/[\d.]+/g) || [255, 255, 255]).map(Number);
       const lum = (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255;
       if (lum < 0.4) this.host.style.setProperty("--ph", "#3B3D42");
@@ -3776,6 +3776,7 @@
 
     onComplete() {
       this.complete = true;
+      window.__showPortfolio?.();
       // a hidden toolbar stays hidden so the end of a recording stays clean (H or the bottom edge brings it back)
       if (this.sfx) this.sfx.finale();
       const E = this.engine;
@@ -3799,6 +3800,7 @@
     }
 
     destroy(reveal) {
+      window.__showPortfolio?.();
       unhidePage();
       if (this.sfx) {
         if (reveal) this.sfx.release();
