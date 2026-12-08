@@ -709,6 +709,9 @@
 
     function emitBox(el, cs, r, ctx, key, forceRect) {
       if (el === html) return null;
+      // The portfolio navigation changes while the captured page is being rebuilt.
+      // Draw its active outline live rather than freezing the initial selection.
+      if (el.matches?.('.nav-section')) return null;
       const tag = el.localName;
       const bgc = cs.backgroundColor;
       const bgi = cs.backgroundImage;
@@ -1504,6 +1507,7 @@
 .m>.fr{position:absolute;inset:0;pointer-events:none}
 .l svg{position:absolute;left:0;top:0;overflow:visible}
 .bd{position:absolute;opacity:0;-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);box-shadow:0 1px 0 rgba(0,0,0,.06);pointer-events:none}
+.nav-live-marker{position:absolute;box-sizing:border-box;border:1px solid #7ca14d;border-radius:999px;background:rgba(238,248,221,.3);pointer-events:none;transition:left .18s ease,width .18s ease,top .18s ease,height .18s ease}
 .caret{display:inline-block;width:1.5px;height:1.1em;margin-left:1px;margin-right:-2.5px;vertical-align:text-bottom;background:currentColor;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .sa{background-color:rgba(13,153,255,.28)!important}
@@ -1783,6 +1787,21 @@
         return d;
       });
       this.bdStart = this.env.geom().sy;
+      this.navMarker = document.createElement('div');
+      this.navMarker.className = 'nav-live-marker';
+      this.navMarker.hidden = true;
+      this.over.appendChild(this.navMarker);
+    }
+
+    syncNavigation() {
+      const active = document.querySelector('.nav-section.is-active');
+      if (!this.navMarker || !active) return;
+      const r = active.getBoundingClientRect();
+      this.navMarker.hidden = false;
+      Object.assign(this.navMarker.style, {
+        left: r.left + 'px', top: r.top + 'px',
+        width: r.width + 'px', height: r.height + 'px',
+      });
     }
 
     makeNode(it) {
@@ -3712,6 +3731,7 @@
         this.engine.step(dt);
         if (this.tour) this.tourStep(dt);
         this.view.render(this.engine);
+        if (this.engine.started && this.model && !this.complete) this.view.syncNavigation();
         if (!this._hudT || now - this._hudT > 200) {
           this._hudT = now;
           this.updateHud();
