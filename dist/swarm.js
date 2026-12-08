@@ -3568,14 +3568,6 @@
         console.error("[swarm-rebuild] capture failed", err);
         model = { items: [], tasks: [], groups: [], guides: [], docW: 0, docH: 0 };
       }
-      // Build only the current viewport; everything outside it belongs to other screen sections.
-      const visible = this.env.geom();
-      const remaining = [];
-      for (const task of model.tasks) {
-        if (task.layer === "world" && task.gate > visible.sy + visible.vh) task.state = "done";
-        else remaining.push(task);
-      }
-      model.tasks = remaining;
       mark("capture");
       if (this.dead) return;
       this.view.mount(model);
@@ -3718,23 +3710,6 @@
       this.last = now;
       try {
         this.engine.step(dt);
-        // If the remaining jobs cannot make progress, reveal the real page rather than leave a white screen.
-        if (this.engine.started && !this.complete && this.model) {
-          if (this._lastDone !== this.engine.doneCount) {
-            this._lastDone = this.engine.doneCount;
-            this._lastProgress = now;
-          }
-          const idleFor = now - (this._lastProgress || now);
-          const working = this.engine.cursors.some(c => c.task);
-          if ((!working && idleFor > 8000) || idleFor > 25000) {
-            for (const c of this.engine.cursors) {
-              c.task = null; c.gen = null; c.follow = true; c.leaving = false; c.ov = null; c.shape = "arrow";
-            }
-            this.engine.flocking = true;
-            this.engine.endTime = this.engine.time;
-            this.onComplete();
-          }
-        }
         if (this.tour) this.tourStep(dt);
         this.view.render(this.engine);
         if (!this._hudT || now - this._hudT > 200) {

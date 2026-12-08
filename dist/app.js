@@ -1,25 +1,15 @@
-// Play the original Swarm introduction on entry; stop it when a visitor changes sections.
-let introCancelled = false;
-function stopIntro() {
-  if (window.__swarmRebuild?.app?.complete) return;
-  introCancelled = true;
-  window.__showPortfolio?.();
-  if (window.__swarmRebuild) window.__swarmRebuild.stop(false);
-}
+// The original swarm builds each section as scrolling brings it into view.
 function startIntro() {
   const script = document.createElement('script');
   script.src = 'swarm.js';
   script.onerror = () => window.__showPortfolio?.();
-  script.onload = () => {
-    if (introCancelled) { window.__swarmRebuild?.stop(false); return; }
-  };
   document.body.appendChild(script);
-  // Last-resort recovery if initialization or animation cannot finish.
+  // Recover only from a failed startup, never while the swarm waits for scrolling.
   setTimeout(() => {
-    if (!document.documentElement.classList.contains('swarm-pending')) return;
+    if (!document.documentElement.classList.contains('swarm-pending') || window.__swarmRebuild?.app?.engine?.ready) return;
     window.__swarmRebuild?.stop(false);
     window.__showPortfolio?.();
-  }, 60000);
+  }, 30000);
 }
 const sectionLinks = [...document.querySelectorAll('.nav-section')];
 const sections = sectionLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
@@ -48,7 +38,6 @@ document.querySelectorAll('a[href="#about"], a[href="#projects"], a[href="#exper
   if (!section) return;
   event.preventDefault();
   skipScrollUntil = performance.now() + 1200;
-  if (section.id !== 'about' || activeSectionId !== section.id) stopIntro();
   markSection(section.id);
   if (location.hash !== link.hash) history.pushState(null, '', link.hash);
   section.scrollTo({top: 0, behavior: 'smooth'});
@@ -64,7 +53,6 @@ window.addEventListener('scroll', () => {
   if (now >= skipScrollUntil && lastScrollInput && now - lastScrollInput < 1500) updateSection();
 }, {passive:true});
 window.addEventListener('resize', updateSection);
-document.addEventListener('visibilitychange', () => { if (document.hidden) stopIntro(); });
 updateSection();
 startIntro();
 const backdrop = document.getElementById('space-backdrop');
