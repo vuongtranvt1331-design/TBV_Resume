@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 160" preserveAspectRatio="xMaxYMax meet">
+  <defs>
+    <radialGradient id="sunlight">
+      <stop stop-color="#ffdd98" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#ffdb94" stop-opacity="0"/>
+    </radialGradient>
+    <g id="fir"><path d="m0 0-6 13h3l-6 10h4l-7 12h10v5h4v-5h10L5 23h4L3 13h3Z"/></g>
+    <g id="shine"><path d="M0-5 1-1 5 0 1 1 0 5-1 1-5 0-1-1Z"/></g>
+  </defs>
+  <circle cx="380" cy="84" r="147" fill="url(#sunlight)"/>
+  <circle cx="380" cy="84" r="46" fill="#ffe39c"/>
+  <path fill="#fff1c2" opacity=".55" d="M283 70h91l-6-3h-16l-3-5h-16l-6-9h-14l-8 12h-15ZM432 35h78l-5-3h-13l-6-8h-17l-7 6h-23Z"/>
+  <g fill="#fff1b9">
+    <use href="#shine" x="174" y="51"/><use href="#shine" x="411" y="21"/><use href="#shine" x="96" y="88"/>
+    <circle cx="229" cy="27" r="1.5"/><circle cx="143" cy="80" r="1.5"/><circle cx="275" cy="73" r="1.4"/>
+  </g>
+  <path d="m224 66q7-3 12 3 3-7 9-7m10-14q5-2 9 3 3-6 9-6" fill="none" stroke="#fdedbc" stroke-width="2" stroke-linecap="round"/>
+  <path fill="#79ac92" d="m155 160 59-39 70-24 32-20 65 32 78-50 29 16 52-31v116Z"/>
+  <path fill="#448c7f" d="m93 160 98-65 27 9 32-9 102 45 91-41 42-10 55-34v105Z"/>
+  <path fill="#236960" d="M0 160q91-10 158-38t134 9q72-23 116-23 58-6 132-34v86Z"/>
+  <g fill="#17534d"><use href="#fir" x="180" y="89"/><use href="#fir" x="198" y="98"/><use href="#fir" transform="translate(437 53)scale(1.4)"/><use href="#fir" x="461" y="70"/></g>
+  <path fill="#ffc27e" d="M320 83h59v38h-59z"/><path fill="#eb9061" d="m364 84 20-26 20 26v39h-40Z"/>
+  <path fill="#a73e32" d="M333 65V49h9v15"/><path fill="#d85835" d="m311 86 23-31h51l-21 31Z"/>
+  <path fill="none" stroke="#672f2f" stroke-width="4" d="m361 87 23-31 25 31"/>
+  <path fill="#7a4235" d="M376 121V95h15v26Zm-47-29h22v18h-22Z"/><path fill="#fff3af" d="M331 94h8v14h-8zm10 0h8v14h-8zm37-16h11v11h-11z"/>
+  <path fill="#88b367" d="M171 160q96-52 219-44t150-7v51Z"/>
+  <path fill="#ffdc92" d="M377 116q-85 11-22 24t-26 20h66q29-16-30-25t25-19Z"/>
+  <g fill="#0d423e">
+    <path d="M0 160q172-43 305 0m86 0q61-40 149-39v39Z"/>
+    <use href="#fir" transform="translate(473 63)scale(2)"/><use href="#fir" transform="translate(516 15)scale(3.2)"/>
+    <use href="#fir" transform="translate(231 72)scale(2)"/><use href="#fir" transform="translate(260 98)scale(1.4)"/>
+  </g>
+</svg>

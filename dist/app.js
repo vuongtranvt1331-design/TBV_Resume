@@ -53,7 +53,10 @@ window.addEventListener('scroll', () => {
   if (now >= skipScrollUntil && lastScrollInput && now - lastScrollInput < 1500) updateSection();
 }, {passive:true});
 window.addEventListener('resize', updateSection);
-updateSection();
+// A report's return link can open #projects before the browser lays out the page.
+const entrySection = sections.find(section => '#' + section.id === location.hash);
+if (entrySection) markSection(entrySection.id);
+else updateSection();
 startIntro();
 const backdrop = document.getElementById('space-backdrop');
 if (backdrop && window.SpaceBackdrop) {
